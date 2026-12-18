@@ -1,4 +1,4 @@
-import { load, e, url, show, facts, copy } from "./data-loader.js?v=7.1";
+import { load, e, url, facts, copy } from "./data-loader.js?v=7.1";
 import { navigation } from "./navigation.js?v=7.1";
 import { search } from "./search.js?v=7.1";
 import { animate } from "./animations.js";
@@ -14,11 +14,11 @@ function home({ profile: p, projects }) {
 <div class="eyebrow">Personal portfolio</div>
 <h1>${e(first)}<br>${e(last.join(" "))}<span>.</span></h1>
 <div class="role">${e(p.roles[0])}</div>
-<p>${e(p.intro)} ${e(p.objective)}</p>
+<p>${e(p.intro)}</p>
 <div class="row">${p.resumePDF ? actions(p) : '<a class="btn primary" href="resume.html">Digital Resume →</a>'}<a class="btn" href="projects.html">Explore Projects <b>↗</b></a><a class="text" href="contact.html">Contact Me →</a></div></div>
 <figure class="art"><div class="frame"><img src="${url(p.portrait) || "assets/images/landscape.svg"}" alt="${p.portrait ? e(p.name) : "Illustrated evergreen mountains and lake beneath a golden sun"}"></div><i aria-hidden="true">✦</i><figcaption>${e(p.year)} &nbsp; / &nbsp; ${e(p.semester)}</figcaption></figure></section>
 <section class="band"><div class="row between"><h2>Selected projects</h2><a class="text" href="projects.html">All projects ↗</a></div>${catalogue(selected, true)}</section>
-<aside class="band"><h2>Profile at a glance</h2>${facts({ Education: p.college, University: p.university, Interests: p.interests, Internships: p.availability })}<button class="btn" id="summary">Copy profile summary</button></aside>`);
+<aside class="band"><h2>Profile at a glance</h2>${facts({ Studies: [p.course, p.semester].filter(Boolean).join(" · "), Interests: p.interests.slice(0, 3), Internships: p.availability })}<button class="btn" id="summary">Copy profile summary</button></aside>`);
   $("#summary").on("click", () =>
     copy(
       [
@@ -48,7 +48,7 @@ function home({ profile: p, projects }) {
 }
 function about({ profile: p }) {
   $("main").append(
-    `<section class="split"><aside><img class="bio-photo" src="${url(p.portrait)}" alt="${e(p.name)}"><h2>Introduction</h2><p>${e(p.intro)}</p><div id="more" hidden>${p.objective ? `<h3>Career objective</h3><p>${e(p.objective)}</p>` : ""}${facts({ "Professional interests": p.interests })}</div><button class="text" aria-expanded="false">Read more</button></aside><article><div class="row between"><h2>Biodata</h2><a class="text" href="edit.html">Edit Profile ↗</a></div>${facts({ "Full name": p.name, "Engineering studies": p.course, College: p.college, University: p.university, Status: [p.semester, p.year], "Professional title": p.roles[0], "Date of birth": p.birth, Location: p.city, Qualifications: p.qualifications?.replaceAll("|", "·"), "Technical skills": p.technical, Certifications: p.certifications, Achievements: p.achievements, Email: p.email, Phone: p.phone, LinkedIn: p.linkedin, GitHub: p.github, Languages: p.languages, "Interests and hobbies": p.hobbies, Strengths: p.strengths })}</article></section>`,
+    `<section class="split"><aside><img class="bio-photo" src="${url(p.portrait)}" alt="${e(p.name)}"><h2>Introduction</h2><p>${e(p.intro)}</p><div id="more" hidden>${p.objective ? `<h3>Career objective</h3><p>${e(p.objective)}</p>` : ""}${facts({ "Professional interests": p.interests })}</div><button class="text" aria-expanded="false">Read more</button></aside><article><div class="row between"><h2>Biodata</h2><a class="text" href="edit.html">Edit Profile ↗</a></div>${facts({ "Full name": p.name, Degree: "B.E. · " + p.course, College: p.college, University: p.university, Status: [p.semester, p.year], "Professional title": p.roles[0], "Date of birth": p.birth, Location: p.city, Certifications: p.certifications, Achievements: p.achievements, Email: p.email, Phone: p.phone, LinkedIn: p.linkedin, GitHub: p.github, Languages: p.languages, "Interests and hobbies": p.hobbies, Strengths: p.strengths })}<a href="resume.html" class="text">View full résumé →</a></article></section>`,
   );
   $("#more")
     .removeAttr("hidden")
