@@ -19,17 +19,21 @@
     "Java Full Stack Enthusiast",
     "AI & Machine Learning Enthusiast"
   ],
-  "email": null,
   "github": "https://github.com/TVSVEN",
   "linkedin": "https://www.linkedin.com/in/thejas-sudhakaran",
-  "city": null,
   "availability": null,
   "portrait": "assets/images/portrait.jpg",
   "resumePDF": null,
-  "languages": ["English", "Tamil", "Hindi"],
-  "hobbies": ["Cricket"],
+  "languages": [
+    "English",
+    "Tamil",
+    "Hindi"
+  ],
+  "hobbies": [
+    "Cricket"
+  ],
   "strengths": [],
-  "qualifications": "2028 · Pursuing | Bachelor of Engineering | CMR Institute of Technology, AECS Layout, Bengaluru | CGPA 8.26/10\n2024 | Grade 12 · Science | Shriram Global School, Bengaluru | 87%\n2022 | Grade 10 | Vibgyor High School, Bengaluru | 81%",
+  "qualifications": "2028 · Pursuing | Bachelor of Engineering · Computer Science and Engineering | CMR Institute of Technology, AECS Layout, Bengaluru | CGPA 8.26/10\n2024 | Grade 12 · Science | Shriram Global School, Bengaluru | 87%\n2022 | Grade 10 | Vibgyor High School, Bengaluru | 81%",
   "technical": [
     "Java",
     "Python",
