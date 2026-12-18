@@ -1,4 +1,4 @@
-import { modal, e, matches } from "./data-loader.js";
+import { modal, e, matches } from "./data-loader.js?v=7.1";
 export function search({ projects, education, achievements, profile }) {
   const records = [];
   function add(page, title, key, info) {

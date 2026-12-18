@@ -6,7 +6,7 @@ import {
   filterBar,
   query,
   refresh,
-} from "./data-loader.js";
+} from "./data-loader.js?v=7.1";
 export default function ({ achievements: a }) {
   const categories = [...new Set(a.map((x) => x.category))];
   $("main").append(

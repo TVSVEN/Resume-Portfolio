@@ -1,4 +1,4 @@
-import { e, show, facts, fold, query } from "./data-loader.js";
+import { e, show, facts, fold, query } from "./data-loader.js?v=7.1";
 export default function ({ education: a, profile: p }) {
   const valid = (x) => Number.isFinite(x.sgpa) && x.sgpa >= 0 && x.sgpa <= 10;
   const terms = a.terms.filter(valid);

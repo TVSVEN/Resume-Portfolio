@@ -2,17 +2,21 @@ export async function load() {
   const entries = await Promise.all(
     ["profile", "education", "projects", "achievements"].map(
       async (key) => {
-        const response = await fetch("data/" + key + ".json", {
-          cache: "no-cache",
-        });
-        if (!response.ok) throw Error(key);
-        const data = await response.json();
-        if (!data || !Object.keys(data).length) throw Error(key);
-        return [key, data];
+        const path = "data/" + key + ".json";
+        async function read(url) {
+          const response = await fetch(url, { cache: "no-cache" });
+          if (!response.ok) throw Error(key + " HTTP " + response.status);
+          const data = await response.json();
+          if (!data || !Object.keys(data).length) throw Error(key);
+          return [key, data];
+        }
+        // Retry once with a fresh URL if an edge cache serves a stale error.
+        return read(path).catch(() => read(path + "?retry=" + Date.now()));
       },
     ),
   );
-  return Object.fromEntries(entries);
+  // Older cached entry points still expect this array after the Skills page was retired.
+  return { skills: [], ...Object.fromEntries(entries) };
 }
 // Escape all data before interpolation. Reject executable URLs.
 export function e(value) {

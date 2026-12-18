@@ -1,4 +1,4 @@
-import { e, url, save, copy } from "./data-loader.js";
+import { e, url, save, copy } from "./data-loader.js?v=7.1";
 export function navigation(p, page) {
   const links = [
     "Home",

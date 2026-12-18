@@ -1,4 +1,4 @@
-import { e, url, show, copy } from "./data-loader.js";
+import { e, url, show, copy } from "./data-loader.js?v=7.1";
 export default function ({ profile: p }) {
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const ready = email.test(p.email);

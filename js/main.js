@@ -1,6 +1,6 @@
-import { load, e, url, show, facts, copy } from "./data-loader.js";
-import { navigation } from "./navigation.js";
-import { search } from "./search.js";
+import { load, e, url, show, facts, copy } from "./data-loader.js?v=7.1";
+import { navigation } from "./navigation.js?v=7.1";
+import { search } from "./search.js?v=7.1";
 import { animate } from "./animations.js";
 import { actions } from "./digital.js";
 import { catalogue } from "./projects.js";

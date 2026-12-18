@@ -1,4 +1,4 @@
-import { url } from "./data-loader.js";
+import { url } from "./data-loader.js?v=7.1";
 export async function viewer(path) {
   const src = url(path);
   $("main")

@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Java",
+    "category": "Programming Languages",
+    "description": "Object-oriented applications on the JVM",
+    "icon": "JV",
+    "level": null,
+    "featured": true
+  }
+]

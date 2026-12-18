@@ -12,7 +12,7 @@ import {
   read,
   save,
   notice,
-} from "./data-loader.js";
+} from "./data-loader.js?v=7.1";
 const fields = (x) => ({
   Domain: x.domain,
   Technologies: x.stack,

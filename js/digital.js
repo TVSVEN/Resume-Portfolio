@@ -1,4 +1,4 @@
-import { e, url, facts } from "./data-loader.js";
+import { e, url, facts } from "./data-loader.js?v=7.1";
 export function actions(p) {
   return url(p.resumePDF)
     ? `<a class="btn primary" href="resume.html?view=pdf">View Resume ↗</a><a class="btn" href="${url(p.resumePDF)}" download="Thejas-Sudhakaran-Resume.pdf">Download Resume ↓</a>`
