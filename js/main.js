@@ -5,9 +5,8 @@ import { animate } from "./animations.js";
 import { actions } from "./digital.js";
 import { catalogue } from "./projects.js";
 
-function home({ profile: p, skills, projects }) {
+function home({ profile: p, projects }) {
   const selected = projects.filter((x) => x.featured);
-  const tech = skills.filter((x) => x.featured).map((x) => x.name);
   const names = p.name.trim().split(/\s+/);
   const last = names.splice(-1);
   const first = names.join(" ");
@@ -18,7 +17,6 @@ function home({ profile: p, skills, projects }) {
 <p>${e(p.intro)} ${e(p.objective)}</p>
 <div class="row">${p.resumePDF ? actions(p) : '<a class="btn primary" href="resume.html">Digital Resume →</a>'}<a class="btn" href="projects.html">Explore Projects <b>↗</b></a><a class="text" href="contact.html">Contact Me →</a></div></div>
 <figure class="art"><div class="frame"><img src="${url(p.portrait) || "assets/images/landscape.svg"}" alt="${p.portrait ? e(p.name) : "Illustrated evergreen mountains and lake beneath a golden sun"}"></div><i aria-hidden="true">✦</i><figcaption>${e(p.year)} &nbsp; / &nbsp; ${e(p.semester)}</figcaption></figure></section>
-<section class="band"><div class="row between"><h2>Featured skills</h2><a class="text" href="skills.html">All skills ↗</a></div><div class="row tech">${tech.map((x) => `<a href="skills.html?q=${encodeURIComponent(x)}">${e(x)}</a>`).join("")}</div></section>
 <section class="band"><div class="row between"><h2>Selected projects</h2><a class="text" href="projects.html">All projects ↗</a></div>${catalogue(selected, true)}</section>
 <aside class="band"><h2>Profile at a glance</h2>${facts({ Education: p.college, University: p.university, Interests: p.interests, Internships: p.availability })}<button class="btn" id="summary">Copy profile summary</button></aside>`);
   $("#summary").on("click", () =>
@@ -28,7 +26,6 @@ function home({ profile: p, skills, projects }) {
         p.intro,
         p.semester,
         p.interests.join(", "),
-        tech.join(", "),
         selected.map((x) => x.name).join(", "),
         p.objective,
       ].join("\n"),
@@ -69,17 +66,6 @@ async function start() {
   const page = document.body.dataset.page;
   const data = await load();
   const p = data.profile;
-  if (p.technical) {
-    data.skills = data.skills.filter((x) => p.technical.includes(x.name));
-    for (const name of p.technical)
-      if (!data.skills.some((x) => x.name === name))
-        data.skills.push({
-          name,
-          category: "Additional skills",
-          icon: name.slice(0, 2),
-          description: "",
-        });
-  }
   for (const [key, category] of [
     ["certifications", "Certifications"],
     ["achievements", "Achievements"],
@@ -94,7 +80,6 @@ async function start() {
   const titles = {
     about: "About me",
     education: "Education",
-    skills: "Technical skills",
     projects: "Projects",
     achievements: "Achievements & certifications",
     resume: "Professional resume",

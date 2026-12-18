@@ -2,20 +2,20 @@
 
 [Open the live website](https://tvsven.github.io/Resume-Portfolio/) · [Assignment and viva guide](ASSIGNMENT.md)
 
-An eight-page static site for Web Technology Programming Assignment 1. The site uses locally served fonts, jQuery and original SVG illustrations. No build step, database or application server is required.
+A seven-page static site for Web Technology Programming Assignment 1. The site uses locally served fonts, jQuery and original SVG illustrations. No build step, database or application server is required.
 
 ## Project structure
 
 ```text
 RESUME/
-├── index.html, about.html, education.html, skills.html
+├── index.html, about.html, education.html
 ├── projects.html, achievements.html, resume.html, contact.html, 404.html
 ├── data/
-│   ├── profile.json, education.json, skills.json
+│   ├── profile.json, education.json
 │   └── projects.json, achievements.json
 ├── js/
 │   ├── main.js, data-loader.js, navigation.js, theme.js, search.js
-│   ├── education.js, skills.js, projects.js, achievements.js
+│   ├── education.js, projects.js, achievements.js
 │   └── resume.js, contact.js, animations.js
 ├── css/
 │   └── themes.css, style.css, layouts.css, print.css
@@ -38,7 +38,6 @@ Everything committed here is public, including its history. Publish only approve
 | --- | --- |
 | [profile.json](data/profile.json) | Update academic status, introduction, objectives and rotating roles. Set city, availability, languages, hobbies and strengths when known. Add a public email to enable email copying and mailto. Use full HTTPS profile URLs for github and linkedin. Set portrait to assets/images/portrait.jpg after adding a photo. |
 | [education.json](data/education.json) | Edit school details, coursework and achievements. Add semester records as needed. Use numeric SGPA from 0 to 10 and positive credits. An explicit cgpa takes precedence over the estimated credit-weighted average of recorded grades. |
-| [skills.json](data/skills.json) | Edit categories, descriptions and icon abbreviations. Set featured to true for home links. Only set level to Beginner, Intermediate or Advanced after confirmation. |
 | [projects.json](data/projects.json) | Supply stack, learning, status, github and demo when verified. Add public image paths to screenshots. The first replaces the illustrated cover. Keep names unique for comparison and history. |
 | [achievements.json](data/achievements.json) | Keep entries in desired timeline order. Add dates and descriptions, replace empty entries and set confirmed only after verification. Update wording when status changes. Link an approved PDF or image via certificate only after reviewing it for personal data. |
 

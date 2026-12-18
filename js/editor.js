@@ -182,10 +182,6 @@ el("login").onsubmit = async (event) => {
       throw Error("Only the site owner can edit this profile.");
     publicFile = await readFile(site, "data/profile.json");
     if (useVault) privateFile = await readFile(vault, "profile.json");
-    if (!publicFile.data.technical) {
-      const catalog = await readFile(site, "data/skills.json");
-      publicFile.data.technical = [...new Set(catalog.data.map((x) => x.name))];
-    }
     display();
     status("");
   } catch (error) {

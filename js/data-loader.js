@@ -1,6 +1,6 @@
 export async function load() {
   const entries = await Promise.all(
-    ["profile", "education", "skills", "projects", "achievements"].map(
+    ["profile", "education", "projects", "achievements"].map(
       async (key) => {
         const response = await fetch("data/" + key + ".json", {
           cache: "no-cache",

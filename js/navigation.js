@@ -4,7 +4,6 @@ export function navigation(p, page) {
     "Home",
     "About",
     "Education",
-    "Skills",
     "Projects",
     "Achievements",
     "Resume",

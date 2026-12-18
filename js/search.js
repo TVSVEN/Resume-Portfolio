@@ -1,5 +1,5 @@
 import { modal, e, matches } from "./data-loader.js";
-export function search({ projects, skills, education, achievements, profile }) {
+export function search({ projects, education, achievements, profile }) {
   const records = [];
   function add(page, title, key, info) {
     records.push({ page, title, key, info });
@@ -11,9 +11,6 @@ export function search({ projects, skills, education, achievements, profile }) {
       x.solution,
       x.features,
     ]),
-  );
-  skills.forEach((x) =>
-    add("skills", x.name, x.name, [x.category, x.description]),
   );
   education.stages.forEach((x, i) =>
     add("education", x.title, x.title, [
@@ -31,7 +28,7 @@ export function search({ projects, skills, education, achievements, profile }) {
   $("#search").on("click", () => {
     modal(
       "Search portfolio",
-      '<input type="search" autofocus placeholder="Search projects, skills, education…" aria-label="Search portfolio"><div id="hits"></div>',
+      '<input type="search" autofocus placeholder="Search projects, education…" aria-label="Search portfolio"><div id="hits"></div>',
     );
     $("dialog input")
       .on("input", function () {

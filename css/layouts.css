@@ -105,18 +105,6 @@ figcaption:after {
 .between {
   margin-bottom: 30px;
 }
-.tech {
-  justify-content: space-between;
-}
-.tech a {
-  font: 600 24px var(--serif);
-}
-.tech a:before {
-  content: "✦";
-  color: var(--gold);
-  font-size: 16px;
-  margin-right: 13px;
-}
 .heading {
   padding: 56px 0 44px;
 }
@@ -159,29 +147,6 @@ figcaption:after {
   align-items: start;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
-.skill {
-  display: flex;
-  gap: 18px;
-  font-size: 14px;
-}
-.skill h3 {
-  font-size: 21px;
-  margin-bottom: 8px;
-}
-.skill b {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 52px;
-  height: 52px;
-  border: 1px solid var(--gold);
-  color: var(--sage);
-  border-radius: 50%;
-}
-.skill small {
-  display: block;
-}
-.level,
 .bar {
   height: 5px;
   background: var(--sage);
