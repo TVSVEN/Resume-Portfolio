@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tvsven.github.io/Resume-Portfolio/sitemap.xml

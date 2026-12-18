@@ -1,0 +1,50 @@
+{
+  "stages": [
+    {
+      "title": "Engineering",
+      "school": null,
+      "coursework": ["Data Structures and Algorithms in Java (NPTEL)"],
+      "achievements": []
+    },
+    {
+      "title": "Pre-university",
+      "school": null,
+      "coursework": [],
+      "achievements": []
+    },
+    {
+      "title": "School",
+      "school": null,
+      "coursework": [],
+      "achievements": []
+    }
+  ],
+  "cgpa": null,
+  "terms": [
+    {
+      "semester": 1,
+      "sgpa": null,
+      "credits": null
+    },
+    {
+      "semester": 2,
+      "sgpa": null,
+      "credits": null
+    },
+    {
+      "semester": 3,
+      "sgpa": null,
+      "credits": null
+    },
+    {
+      "semester": 4,
+      "sgpa": null,
+      "credits": null
+    },
+    {
+      "semester": 5,
+      "sgpa": null,
+      "credits": null
+    }
+  ]
+}

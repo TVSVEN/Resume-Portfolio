@@ -1,0 +1,65 @@
+@page {
+  size: A4;
+  margin: 13mm;
+}
+@media print {
+  body[data-page="resume"] {
+    background: white;
+    --ink: black;
+    --navy: black;
+    --white: white;
+    color: black;
+  }
+  header,
+  footer,
+  .skip,
+  .heading,
+  .filters,
+  #notice,
+  dialog,
+  .paper small,
+  .expand:after {
+    display: none !important;
+  }
+  main,
+  .paper {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    box-shadow: none;
+    min-height: 0;
+  }
+  .paper {
+    font:
+      10pt/1.35 Arial,
+      sans-serif;
+  }
+  .paper h2 {
+    font: bold 22pt Arial;
+    margin-bottom: 6pt;
+  }
+  .paper .fold {
+    padding: 5pt 0;
+    border: 0;
+  }
+  .paper .details {
+    display: block !important;
+    height: auto !important;
+    padding: 2pt 0;
+  }
+  .paper .expand {
+    font: bold 12pt Arial;
+    break-after: avoid;
+    border-bottom: 1px solid #999;
+    padding-bottom: 2pt;
+  }
+  .paper li,
+  .paper .details div {
+    break-inside: avoid;
+    margin-bottom: 2pt;
+  }
+  .paper ul {
+    margin: 0;
+    padding-left: 16pt;
+  }
+}

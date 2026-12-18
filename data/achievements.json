@@ -1,0 +1,58 @@
+[
+  {
+    "category": "Certifications",
+    "name": "NPTEL · Data Structures and Algorithms in Java",
+    "description": "Coursework in Java data structures and algorithms. Certificate completion is unconfirmed.",
+    "date": null,
+    "certificate": null,
+    "confirmed": false
+  },
+  {
+    "category": "Hackathons",
+    "name": "Agent Forge",
+    "description": "Agentic AI hackathon.",
+    "date": null,
+    "certificate": null,
+    "confirmed": false
+  },
+  {
+    "category": "Hackathons",
+    "name": "CSE Data Structures and Algorithms Hackathon",
+    "description": "Hackathon focused on algorithmic problem solving.",
+    "date": null,
+    "certificate": null,
+    "confirmed": false
+  },
+  {
+    "category": "Academic achievements",
+    "name": null,
+    "description": null,
+    "date": null,
+    "certificate": null,
+    "confirmed": false
+  },
+  {
+    "category": "Awards",
+    "name": "International Award for Young People",
+    "description": "Silver Award track. Award status is unconfirmed.",
+    "date": null,
+    "certificate": null,
+    "confirmed": false
+  },
+  {
+    "category": "Extracurricular activities",
+    "name": null,
+    "description": null,
+    "date": null,
+    "certificate": null,
+    "confirmed": false
+  },
+  {
+    "category": "Volunteering",
+    "name": "National Service Scheme",
+    "description": "NSS volunteering activities.",
+    "date": null,
+    "certificate": null,
+    "confirmed": false
+  }
+]

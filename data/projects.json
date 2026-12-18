@@ -1,0 +1,106 @@
+[
+  {
+    "name": "FitSpark",
+    "domain": "Fitness & wellness",
+    "solution": "A personalised fitness platform for planning workouts, tracking progress and finding gyms.",
+    "problem": "Exercise guidance and nutrition planning often live in separate tools.",
+    "features": [
+      "Workout plans",
+      "Exercise guidance",
+      "Progress tracking",
+      "Nutrition planning",
+      "Gym discovery"
+    ],
+    "stack": [],
+    "featured": true,
+    "image": "assets/images/cover0.svg",
+    "screenshots": [],
+    "learning": null,
+    "status": null,
+    "github": null,
+    "demo": null
+  },
+  {
+    "name": "LoanDocVerify",
+    "domain": "Banking & FinTech",
+    "solution": "An AI agent that checks loan application documents and prepares verification reports.",
+    "problem": "Loan reviewers need a consistent way to check submitted documents.",
+    "features": ["Document verification", "Verification reporting"],
+    "stack": [],
+    "featured": true,
+    "image": "assets/images/cover1.svg",
+    "screenshots": [],
+    "learning": null,
+    "status": null,
+    "github": null,
+    "demo": null
+  },
+  {
+    "name": "AI-Based Crop Disease Detection",
+    "domain": "Agriculture",
+    "solution": "A full-stack application that analyses crop images and recommends treatments.",
+    "problem": "Growers need help identifying disease symptoms and choosing a treatment.",
+    "features": [
+      "Image analysis",
+      "Disease detection",
+      "Treatment recommendations"
+    ],
+    "stack": ["React", "Spring Boot", "Java", "MySQL", "Python", "FastAPI"],
+    "featured": true,
+    "image": "assets/images/cover2.svg",
+    "screenshots": [],
+    "learning": null,
+    "status": null,
+    "github": null,
+    "demo": null
+  },
+  {
+    "name": "JobConnect",
+    "domain": "Recruitment",
+    "solution": "An online recruitment platform connecting job applicants and recruiters.",
+    "problem": "Candidates and recruiters need a common place to connect.",
+    "features": ["Applicant and recruiter access", "Recruitment connections"],
+    "stack": ["Python", "Flask", "MySQL", "HTML", "CSS", "JavaScript"],
+    "featured": false,
+    "image": "assets/images/cover3.svg",
+    "screenshots": [],
+    "learning": null,
+    "status": null,
+    "github": null,
+    "demo": null
+  },
+  {
+    "name": "FinSight",
+    "domain": "Personal finance",
+    "solution": "A personal expense tracker with budgets and financial reports.",
+    "problem": "Daily spending can be difficult to reconcile with a budget.",
+    "features": ["Expense tracking", "Budgeting", "Financial reports"],
+    "stack": ["HTML", "CSS", "JavaScript", "LocalStorage"],
+    "featured": false,
+    "image": "assets/images/cover4.svg",
+    "screenshots": [],
+    "learning": null,
+    "status": null,
+    "github": null,
+    "demo": null
+  },
+  {
+    "name": "Medical Supply Expiry Coordination Agent",
+    "domain": "Healthcare",
+    "solution": "An AI agent that tracks expiry dates and coordinates redistribution or notifications.",
+    "problem": "Medical supplies may expire before they can be used.",
+    "features": [
+      "Expiry monitoring",
+      "Redistribution coordination",
+      "Notifications"
+    ],
+    "stack": [],
+    "featured": false,
+    "image": "assets/images/cover5.svg",
+    "screenshots": [],
+    "learning": null,
+    "status": null,
+    "github": null,
+    "demo": null
+  }
+]

@@ -1,0 +1,33 @@
+@font-face {
+  font-family: Inter;
+  src: url(../assets/fonts/inter.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Playfair;
+  src: url(../assets/fonts/playfair-display.woff2);
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  --paper: #f7f5ef;
+  --navy: #182b42;
+  --ink: #30343b;
+  --sage: #426b5a;
+  --gold: #c49a58;
+  --line: #d8d6ca;
+  --white: white;
+  --error: #962b22;
+  --serif: Playfair, Georgia, serif;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101d2b;
+  --navy: #faf5e9;
+  --ink: #e0e5e6;
+  --sage: #a4cdb6;
+  --line: #3b5060;
+  --white: #1b3041;
+  --error: #ffada6;
+}
