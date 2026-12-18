@@ -418,3 +418,235 @@ figcaption:after {
 .editor textarea {
   min-height: 110px;
 }
+
+.personal h1 {
+  font-size: clamp(42px, 4.95vw, 76px);
+}
+.intro h1,
+.digital h1 {
+  overflow-wrap: anywhere;
+}
+.personal .frame img {
+  height: auto;
+  aspect-ratio: auto;
+}
+.personal .frame:has(img[src$=".png"]) {
+  padding-top: 7%;
+  background: white;
+  border-radius: 50% 50% 0 0;
+}
+[data-page="about"] dd {
+  white-space: pre-line;
+}
+.cv-head {
+  display: grid;
+  grid-template-columns: 21% 1fr;
+  gap: 4%;
+  align-items: center;
+  padding: 42px;
+  background: var(--white);
+  border-top: 3px solid var(--gold);
+  margin: 44px 0 38px;
+  box-shadow: 0 8px 28px #182b4208;
+}
+.cv-head img {
+  height: auto;
+  border: 1px solid var(--line);
+  padding: 5px;
+}
+.cv-head h1 {
+  font-size: clamp(36px, 3.6vw, 60px);
+  margin: 12px 0;
+}
+.cv-head p {
+  max-width: 78ch;
+}
+.cv-head .row {
+  gap: 16px;
+}
+.cv-head .btn {
+  padding: 9px 14px;
+}
+.cv-columns {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 5%;
+  overflow-wrap: anywhere;
+}
+.cv-columns aside {
+  border-right: 1px solid var(--line);
+  padding-right: 9%;
+}
+.digital section {
+  margin-bottom: 40px;
+}
+.digital h2 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: clamp(26px, 2.3vw, 36px);
+  margin-bottom: 18px;
+}
+.digital svg {
+  color: var(--sage);
+  width: 27px;
+  height: 27px;
+}
+.digital h3 {
+  font:
+    620 18px/1.45 Inter,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.digital aside h3 {
+  font-size: 16px;
+  margin: 8px 0;
+}
+.journey {
+  list-style: none;
+  padding-left: 23px;
+  border-left: 1px solid var(--gold);
+  margin-left: 6px;
+}
+.journey li {
+  position: relative;
+  margin-bottom: 22px;
+}
+.journey li:before {
+  position: absolute;
+  content: "";
+  left: -29px;
+  top: 6px;
+  background: var(--sage);
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+}
+.journey small {
+  font-weight: 650;
+  letter-spacing: 0.05em;
+}
+.journey strong {
+  display: block;
+  margin-top: 3px;
+  color: var(--sage);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 20px;
+}
+.badges span {
+  padding: 3px 9px;
+  background: color-mix(in srgb, var(--sage) 9%, var(--paper));
+  color: var(--sage);
+  font-size: 13px;
+  font-weight: 570;
+  border-radius: 4px;
+}
+.case {
+  padding: 22px 24px;
+  background: var(--white);
+  border-left: 3px solid var(--sage);
+  margin-bottom: 16px;
+  transition: box-shadow 0.2s;
+}
+.case:hover {
+  box-shadow: 0 5px 18px #182b4210;
+}
+.case .badges {
+  margin: 0;
+}
+.digital article p {
+  margin: 8px 0 14px;
+}
+.activity {
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--line);
+}
+#sample {
+  width: min(1200px, 94%);
+}
+@media (max-width: 880px) {
+  .cv-head,
+  .cv-columns {
+    display: block;
+  }
+  .cv-head img {
+    max-width: 230px;
+    margin-bottom: 18px;
+  }
+  .cv-columns aside {
+    border: 0;
+    padding: 0;
+  }
+}
+@media print {
+  .cv-head {
+    display: block;
+    padding: 0;
+    margin: 0 0 6pt;
+    border: 0;
+    box-shadow: none;
+  }
+  .cv-head img,
+  .cv-head .btn,
+  .digital svg {
+    display: none;
+  }
+  .digital,
+  .digital h3,
+  .digital aside h3,
+  .digital .badges span,
+  .digital a {
+    font: 10pt/1.28 Arial;
+    color: black;
+  }
+  .digital h1 {
+    font: bold 18pt Arial;
+  }
+  .digital h2 {
+    font: bold 13pt Arial;
+    margin: 6pt 0;
+    break-after: avoid;
+  }
+  .digital h3,
+  .digital aside h3 {
+    font-weight: bold;
+  }
+  .digital .cv-columns {
+    display: block;
+  }
+  .digital aside {
+    border: 0;
+    padding: 0;
+  }
+  .digital article,
+  .digital li,
+  .digital section,
+  .digital article p,
+  .digital .badges,
+  .digital p,
+  .digital dl > div,
+  .digital h3,
+  .digital aside h3 {
+    padding: 0;
+    margin: 3pt 0;
+    border: 0;
+  }
+  .digital article,
+  .digital li {
+    break-inside: avoid;
+  }
+  .digital .badges span {
+    padding: 0;
+  }
+  .digital .badges span:not(:last-child):after {
+    content: ",";
+  }
+  .digital .cv-head a:after {
+    content: " " attr(href);
+  }
+}

@@ -65,3 +65,7 @@ For optional local testing, serve the repository root over HTTP. Opening HTML di
 From About, open Edit Profile. Create an expiring fine-grained token for TVSVEN at https://github.com/settings/personal-access-tokens/new. Select only Resume-Portfolio with Contents read and write access. Enter the token only on the trusted editor page. Never share or commit it. Click Edit, update details, then Save. Cancel clears the session. Wait for the Pages deployment and refresh.
 
 Public saves update data/profile.json on main. Unchecked personal fields are discarded. Previously published values remain in Git history. The editor cannot remove details from an uploaded document. The optional PDF input requires separate explicit approval. It publishes the original file and enables the two-page viewer, print, zoom and download controls. PDF.js and its licence are bundled in assets/libraries. Pull the latest main before making local changes after an online save.
+
+## Digital résumé
+
+The digital view and the editor preview use js/digital.js and shared data/profile.json. Edit one record per line using the field labels as guides. Remove a line to remove that record. Preview includes only the personal fields marked for publication. You can also replace the public portrait with a JPEG or PNG. File updates use separate GitHub commits, so check the repository if a save is interrupted. With no approved PDF, visitors can print the digital page or use their browser to save it. Uploading an approved original enables a separate PDF viewer and direct download.

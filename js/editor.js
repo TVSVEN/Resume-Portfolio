@@ -5,7 +5,17 @@ const owner = "TVSVEN",
 const useVault = false;
 const el = (id) => document.getElementById(id);
 const status = (message) => (el("status").textContent = message);
+import { digital } from "./digital.js";
 const fields = {
+  work: [
+    "Experience · one per line (period | role | organisation | description)",
+    "list",
+  ],
+  activities: ["Activities · one per line (title | description)", "list"],
+  highlights: [
+    "Résumé projects · one per line (title | description | technologies)",
+    "list",
+  ],
   name: ["Full name"],
   roles: ["Professional titles · one per line", "list"],
   intro: ["Personal introduction", "textarea"],
@@ -15,7 +25,10 @@ const fields = {
   university: ["University"],
   semester: ["Semester"],
   year: ["Academic year"],
-  qualifications: ["Educational qualifications", "textarea"],
+  qualifications: [
+    "Education · one per line (year | qualification | institution | result)",
+    "textarea",
+  ],
   technical: ["Technical skills · one per line", "list"],
   certifications: ["Additional certifications · one per line", "list"],
   achievements: ["Additional achievements · one per line", "list"],
@@ -142,6 +155,8 @@ function clear() {
   token = "";
   publicFile = privateFile = null;
   el("profile").reset();
+  el("sample").close();
+  el("sample").replaceChildren();
   el("token").value = "";
   el("public").replaceChildren();
   el("sensitive").replaceChildren();
@@ -213,6 +228,22 @@ el("profile").onsubmit = async (event) => {
           : value || null;
     }
   }
+  if (event.submitter.id === "preview") {
+    const sample = el("sample");
+    sample.innerHTML =
+      '<button class="close" aria-label="Close preview">×</button><p>Public preview · unsaved</p>' +
+      digital(data, true);
+    sample.querySelector("button").onclick = () => sample.close();
+    const photo = el("photo").files[0];
+    if (photo) {
+      const src = URL.createObjectURL(photo);
+      sample.querySelector("img").src = src;
+      sample.onclose = () => URL.revokeObjectURL(src);
+    }
+    sample.showModal();
+    sample.scrollTop = 0;
+    return;
+  }
   if (
     sharing.length &&
     !confirm(
@@ -234,17 +265,43 @@ el("profile").onsubmit = async (event) => {
   status("Saving…");
   let privateSaved = false;
   try {
-    if (pdf) {
-      const path = "assets/documents/resume.pdf";
+    const photo = el("photo").files[0];
+    if (photo) {
+      if (
+        !["image/jpeg", "image/png"].includes(photo.type) ||
+        photo.size > 5242880
+      )
+        throw Error("Choose a JPEG or PNG up to 5 MB.");
+      const decoded = await createImageBitmap(photo);
+      decoded.close();
+      const path =
+        "assets/images/portrait." +
+        (photo.type === "image/jpeg" ? "jpg" : "png");
       const route = "repos/" + owner + "/" + site + "/contents/" + path;
-      const previous =
-        publicFile.data.resumePDF === path ? await api(route) : null;
-      const content = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(",")[1]);
-        reader.onerror = () => reject(Error("Unable to read PDF."));
-        reader.readAsDataURL(pdf);
+      let previous;
+      try {
+        previous = await api(route);
+      } catch (error) {
+        if (!error.message.includes("(404)")) throw error;
+      }
+      const content = await encodeFile(photo);
+      await api(route, {
+        message: "Update public portrait",
+        content,
+        sha: previous?.sha,
       });
+      data.portrait = path;
+    }
+    if (pdf) {
+      const path = "assets/documents/Thejas-Sudhakaran-Resume.pdf";
+      const route = "repos/" + owner + "/" + site + "/contents/" + path;
+      let previous;
+      try {
+        previous = await api(route);
+      } catch (error) {
+        if (!error.message.includes("(404)")) throw error;
+      }
+      const content = await encodeFile(pdf);
       await api(route, {
         message: "Publish approved resume PDF",
         content,
@@ -271,3 +328,13 @@ el("profile").onsubmit = async (event) => {
     el("cancel").disabled = false;
   }
 };
+
+function encodeFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.onerror = () => reject(Error("File could not be read."));
+    reader.readAsDataURL(file);
+  });
+}
+

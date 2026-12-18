@@ -7,7 +7,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'"
     />
     <title>Edit profile | Owner access</title>
     <link rel="icon" href="assets/icons/ts.svg" />
@@ -69,6 +69,13 @@
         <h2>Personal details</h2>
         <p id="privacy"></p>
         <div id="sensitive" class="grid"></div>
+        <h2>Profile photograph</h2>
+        <label
+          >Replace public photograph · JPEG or PNG up to 5 MB<input
+            type="file"
+            id="photo"
+            accept="image/jpeg,image/png"
+        /></label>
         <h2>Public résumé</h2>
         <p>
           Optional. Select a PDF only if you approve publishing the entire
@@ -87,10 +94,12 @@
           PDF permanently public in Git history.</label
         >
         <div class="row">
-          <button class="btn primary">Save</button
+          <button type="submit" class="btn" id="preview">Preview</button
+          ><button class="btn primary">Save</button
           ><button type="button" class="btn" id="cancel">Cancel</button>
         </div>
       </form>
+      <dialog id="sample" aria-label="Public profile preview"></dialog>
       <p role="status" id="status"></p>
     </main>
   </body>
