@@ -1,0 +1,273 @@
+// GitHub checks write access on every request. Never persist the credential.
+const owner = "TVSVEN",
+  site = "Resume-Portfolio",
+  vault = "Resume-Profile-Private";
+const useVault = false;
+const el = (id) => document.getElementById(id);
+const status = (message) => (el("status").textContent = message);
+const fields = {
+  name: ["Full name"],
+  roles: ["Professional titles · one per line", "list"],
+  intro: ["Personal introduction", "textarea"],
+  objective: ["Career objectives", "textarea"],
+  course: ["Engineering course"],
+  college: ["College"],
+  university: ["University"],
+  semester: ["Semester"],
+  year: ["Academic year"],
+  qualifications: ["Educational qualifications", "textarea"],
+  technical: ["Technical skills · one per line", "list"],
+  certifications: ["Additional certifications · one per line", "list"],
+  achievements: ["Additional achievements · one per line", "list"],
+  languages: ["Languages known · one per line", "list"],
+  hobbies: ["Hobbies · one per line", "list"],
+  interests: ["Professional interests · one per line", "list"],
+  strengths: ["Strengths · one per line", "list"],
+  availability: ["Internship availability"],
+};
+const personal = {
+  birth: ["Date of birth", "date"],
+  city: ["Location"],
+  email: ["Email address", "email"],
+  phone: ["Contact number", "tel"],
+  linkedin: ["LinkedIn profile", "url"],
+  github: ["GitHub profile", "url"],
+};
+el("scope").textContent = useVault
+  ? "Select Resume-Portfolio and Resume-Profile-Private."
+  : "Select Resume-Portfolio.";
+el("privacy").textContent = useVault
+  ? "Unchecked details stay in the private repository. Check Publish only for details you want to share."
+  : "Only checked details are saved. Unchecked values are discarded.";
+let token = "",
+  publicFile,
+  privateFile;
+async function api(route, body) {
+  const response = await fetch("https://api.github.com/" + route, {
+    method: body ? "PUT" : "GET",
+    headers: {
+      Authorization: "Bearer " + token,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+    redirect: "error",
+    credentials: "omit",
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!response.ok)
+    throw Error(
+      response.status === 409
+        ? "Profile has changed. Cancel and reopen before editing."
+        : "GitHub rejected the request (" +
+            response.status +
+            "). Check account, repository access and token expiry.",
+    );
+  return response.json();
+}
+async function readFile(repo, path) {
+  const meta = await api("repos/" + owner + "/" + repo);
+  if (
+    meta.owner.login !== owner ||
+    !meta.permissions?.push ||
+    meta.private !== (repo === vault)
+  )
+    throw Error("Check repository visibility and write access.");
+  const route = "repos/" + owner + "/" + repo + "/contents/" + path;
+  const file = await api(route);
+  const data = JSON.parse(
+    new TextDecoder().decode(
+      Uint8Array.from(atob(file.content), (ch) => ch.charCodeAt(0)),
+    ),
+  );
+  return { route, sha: file.sha, data };
+}
+async function writeFile(file, data) {
+  if (JSON.stringify(file.data) === JSON.stringify(data)) return;
+  const bytes = new TextEncoder().encode(JSON.stringify(data, null, 2) + "\n");
+  const content = btoa(
+    Array.from(bytes, (b) => String.fromCharCode(b)).join(""),
+  );
+  const result = await api(file.route, {
+    message: "Update portfolio profile",
+    content,
+    sha: file.sha,
+  });
+  file.sha = result.content.sha;
+  file.data = data;
+}
+function display() {
+  for (const [key, [title, type = "text"]] of Object.entries({
+    ...fields,
+    ...personal,
+  })) {
+    const sensitive = key in personal;
+    const box = document.createElement("div"),
+      label = document.createElement("label");
+    const input = document.createElement(
+      type === "list" || type === "textarea" ? "textarea" : "input",
+    );
+    input.id = "field-" + key;
+    if (input.tagName === "INPUT") input.type = type;
+    input.maxLength = type === "list" || type === "textarea" ? 3000 : 180;
+    input.required = [
+      "name",
+      "roles",
+      "intro",
+      "college",
+      "course",
+      "university",
+    ].includes(key);
+    if (type === "url") input.pattern = "https://.+";
+    const value = publicFile.data[key] ?? privateFile?.data[key] ?? "";
+    input.value = Array.isArray(value) ? value.join("\n") : value;
+    label.textContent = title;
+    label.append(input);
+    box.append(label);
+    if (sensitive) {
+      const control = document.createElement("label"),
+        check = document.createElement("input");
+      check.type = "checkbox";
+      check.id = "publish-" + key;
+      check.checked = !!publicFile.data[key];
+      control.append(check, " Publish " + title.toLowerCase());
+      box.append(control);
+    }
+    el(sensitive ? "sensitive" : "public").append(box);
+  }
+  el("login").hidden = true;
+  el("profile").hidden = false;
+}
+function clear() {
+  token = "";
+  publicFile = privateFile = null;
+  el("profile").reset();
+  el("token").value = "";
+  el("public").replaceChildren();
+  el("sensitive").replaceChildren();
+  el("login").hidden = false;
+  el("profile").hidden = true;
+}
+addEventListener("pagehide", clear);
+el("cancel").onclick = () => {
+  clear();
+  location.replace("about.html");
+};
+el("login").onsubmit = async (event) => {
+  event.preventDefault();
+  if (window.top !== window.self || !isSecureContext)
+    return status("Open the secure editor directly.");
+  token = el("token").value.trim();
+  el("token").value = "";
+  const button = event.submitter;
+  button.disabled = true;
+  status("Checking access…");
+  try {
+    if ((await api("user")).login !== owner)
+      throw Error("Only the site owner can edit this profile.");
+    publicFile = await readFile(site, "data/profile.json");
+    if (useVault) privateFile = await readFile(vault, "profile.json");
+    if (!publicFile.data.technical) {
+      const catalog = await readFile(site, "data/skills.json");
+      publicFile.data.technical = [...new Set(catalog.data.map((x) => x.name))];
+    }
+    display();
+    status("");
+  } catch (error) {
+    clear();
+    status(error.message);
+  } finally {
+    button.disabled = false;
+  }
+};
+el("profile").onsubmit = async (event) => {
+  event.preventDefault();
+  const data = { ...publicFile.data },
+    hidden = {},
+    sharing = [];
+  for (const [key, [label, type]] of Object.entries({
+    ...fields,
+    ...personal,
+  })) {
+    const input = el("field-" + key),
+      value = input.value.trim();
+    if (input.required && !value) {
+      input.focus();
+      return status("Complete " + label);
+    }
+    if (key in personal && !el("publish-" + key).checked) {
+      if (value) hidden[key] = value;
+      delete data[key];
+    } else {
+      if (key in personal && value) sharing.push(label);
+      data[key] =
+        type === "list"
+          ? [
+              ...new Set(
+                value
+                  .split(/\r?\n/)
+                  .map((x) => x.trim())
+                  .filter(Boolean),
+              ),
+            ]
+          : value || null;
+    }
+  }
+  if (
+    sharing.length &&
+    !confirm(
+      "Publish these fields in permanent public Git history? " +
+        sharing.join(", "),
+    )
+  )
+    return;
+  const pdf = el("document").files[0];
+  if (
+    pdf &&
+    (!el("approve").checked ||
+      pdf.size > 5242880 ||
+      (await pdf.slice(0, 5).text()) !== "%PDF-")
+  )
+    return status("Select a valid PDF up to 5 MB and approve publication.");
+  event.submitter.disabled = true;
+  el("cancel").disabled = true;
+  status("Saving…");
+  let privateSaved = false;
+  try {
+    if (pdf) {
+      const path = "assets/documents/resume.pdf";
+      const route = "repos/" + owner + "/" + site + "/contents/" + path;
+      const previous =
+        publicFile.data.resumePDF === path ? await api(route) : null;
+      const content = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = () => reject(Error("Unable to read PDF."));
+        reader.readAsDataURL(pdf);
+      });
+      await api(route, {
+        message: "Publish approved resume PDF",
+        content,
+        sha: previous?.sha,
+      });
+      data.resumePDF = path;
+    }
+    if (useVault) {
+      await writeFile(privateFile, hidden);
+      privateSaved = true;
+    }
+    await writeFile(publicFile, data);
+    clear();
+    status(
+      "Saved. Allow a few minutes for GitHub Pages to publish, then refresh About.",
+    );
+  } catch (error) {
+    status(
+      (privateSaved ? "Private changes saved. Public update failed. " : "") +
+        error.message,
+    );
+  } finally {
+    event.submitter.disabled = false;
+    el("cancel").disabled = false;
+  }
+};

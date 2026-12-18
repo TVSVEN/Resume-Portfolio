@@ -33,6 +33,7 @@ export const list = (items) =>
 export const facts = (obj) =>
   "<dl>" +
   Object.entries(obj)
+    .filter(([, v]) => (Array.isArray(v) ? v.some(Boolean) : !!v))
     .map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${show(v)}</dd></div>`)
     .join("") +
   "</dl>";

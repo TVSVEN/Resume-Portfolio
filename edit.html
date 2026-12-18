@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'"
+    />
+    <title>Edit profile | Owner access</title>
+    <link rel="icon" href="assets/icons/ts.svg" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/layouts.css" />
+    <script src="js/theme.js"></script>
+    <script type="module" src="js/editor.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="logo" href="index.html">TS<span>.</span></a
+        ><a href="about.html">← Back to About</a>
+      </div>
+    </header>
+    <main class="editor">
+      <div class="heading">
+        <div class="eyebrow">Owner access</div>
+        <h1>Edit profile<span>.</span></h1>
+      </div>
+      <form id="login" autocomplete="off">
+        <p>
+          Use a
+          <a
+            class="text"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/settings/personal-access-tokens/new"
+            >fine-grained GitHub token ↗</a
+          >
+          from TVSVEN. Choose only the required repositories and grant Contents
+          read and write access.
+        </p>
+        <p id="scope"></p>
+        <label
+          >GitHub token<input
+            type="password"
+            id="token"
+            required
+            autocomplete="off"
+        /></label>
+        <p>
+          The editor sends your token only to GitHub and keeps it in memory
+          until you leave or cancel.
+        </p>
+        <div class="row">
+          <button class="btn primary">Edit</button
+          ><a class="btn" href="about.html">Cancel</a>
+        </div>
+      </form>
+      <form id="profile" hidden autocomplete="off">
+        <p>
+          Public fields are published on GitHub Pages and remain in public
+          commit history. Changes to these fields do not change the PDF or
+          remove details already printed in it.
+        </p>
+        <div id="public" class="grid"></div>
+        <h2>Personal details</h2>
+        <p id="privacy"></p>
+        <div id="sensitive" class="grid"></div>
+        <h2>Public résumé</h2>
+        <p>
+          Optional. Select a PDF only if you approve publishing the entire
+          document, including any address, phone, date of birth or other
+          personal information it contains. The profile switches above cannot
+          hide text in a PDF.
+        </p>
+        <label
+          >Replace public PDF (up to 5 MB)<input
+            id="document"
+            type="file"
+            accept="application/pdf"
+        /></label>
+        <label
+          ><input id="approve" type="checkbox" /> I approve making this entire
+          PDF permanently public in Git history.</label
+        >
+        <div class="row">
+          <button class="btn primary">Save</button
+          ><button type="button" class="btn" id="cancel">Cancel</button>
+        </div>
+      </form>
+      <p role="status" id="status"></p>
+    </main>
+  </body>
+</html>

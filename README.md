@@ -22,7 +22,7 @@ RESUME/
 ├── assets/
 │   ├── fonts/       Inter and Playfair Display WOFF2 files and licences
 │   ├── icons/       ts.svg
-│   ├── images/      landscape.svg and cover0.svg through cover5.svg
+│   ├── images/      landscape.svg and cover0.svg through cover4.svg
 │   ├── libraries/   jquery.min.js (3.7.1, MIT)
 │   ├── certificates/    .gitkeep
 │   └── documents/       .gitkeep
@@ -59,3 +59,9 @@ Stage any new public assets too. Check the Pages workflow under Actions and relo
 For optional local testing, serve the repository root over HTTP. Opening HTML directly from disk can block ES modules and Fetch. Use Ctrl+K to search and Escape to close dialogs. Theme and recent projects stay in local browser storage. The contact form never stores or sends messages itself.
 
 
+
+## Owner editing
+
+From About, open Edit Profile. Create an expiring fine-grained token for TVSVEN at https://github.com/settings/personal-access-tokens/new. Select only Resume-Portfolio with Contents read and write access. Enter the token only on the trusted editor page. Never share or commit it. Click Edit, update details, then Save. Cancel clears the session. Wait for the Pages deployment and refresh.
+
+Public saves update data/profile.json on main. Unchecked personal fields are discarded. Previously published values remain in Git history. The editor cannot remove details from an uploaded document. The optional PDF input requires separate explicit approval. It publishes the original file and enables the two-page viewer, print, zoom and download controls. PDF.js and its licence are bundled in assets/libraries. Pull the latest main before making local changes after an online save.

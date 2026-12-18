@@ -83,24 +83,5 @@
     "status": null,
     "github": null,
     "demo": null
-  },
-  {
-    "name": "Medical Supply Expiry Coordination Agent",
-    "domain": "Healthcare",
-    "solution": "An AI agent that tracks expiry dates and coordinates redistribution or notifications.",
-    "problem": "Medical supplies may expire before they can be used.",
-    "features": [
-      "Expiry monitoring",
-      "Redistribution coordination",
-      "Notifications"
-    ],
-    "stack": [],
-    "featured": false,
-    "image": "assets/images/cover5.svg",
-    "screenshots": [],
-    "learning": null,
-    "status": null,
-    "github": null,
-    "demo": null
   }
 ]

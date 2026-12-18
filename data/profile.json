@@ -24,7 +24,7 @@
   "linkedin": null,
   "city": null,
   "availability": null,
-  "portrait": null,
+  "portrait": "assets/images/portrait.jpg",
   "resumePDF": null,
   "languages": [],
   "hobbies": [],

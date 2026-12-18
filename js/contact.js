@@ -3,15 +3,17 @@ export default function ({ profile: p }) {
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const ready = email.test(p.email);
   $("main")
-    .append(`<section class="split"><aside><h2>Contact details</h2><dl>${Object.entries(
+    .append(`<section class="split"><aside><h2>Contact details</h2><p>${e(p.name)} · ${e(p.college)}</p><dl>${Object.entries(
     {
       Email: p.email,
+      Phone: p.phone,
       GitHub: p.github,
       LinkedIn: p.linkedin,
       City: p.city,
       Internships: p.availability,
     },
   )
+    .filter(([, v]) => v)
     .map(
       ([label, v]) =>
         `<div><dt>${label}</dt><dd>${url(v) ? `<a href="${url(v)}">${e(v)} ↗</a>` : show(v)}</dd></div>`,

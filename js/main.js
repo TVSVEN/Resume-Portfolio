@@ -13,7 +13,7 @@ function home({ profile: p, skills, projects }) {
 <h1>${e(first)}<br>${e(last.join(" "))}<span>.</span></h1>
 <div class="role">${e(p.roles[0])}</div>
 <p>${e(p.intro)} ${e(p.objective)}</p>
-<div class="row"><a class="btn primary" href="resume.html"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>View Resume</a><a class="btn" href="projects.html">Explore Projects <b>↗</b></a><a class="text" href="contact.html">Contact Me →</a></div></div>
+<div class="row"><a class="btn primary" href="resume.html"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>View Resume</a>${p.resumePDF ? `<a class="btn" href="${url(p.resumePDF)}" download>Download Resume ↓</a>` : ""}<a class="btn" href="projects.html">Explore Projects <b>↗</b></a><a class="text" href="contact.html">Contact Me →</a></div></div>
 <figure class="art"><div class="frame"><img src="${url(p.portrait) || "assets/images/landscape.svg"}" alt="${p.portrait ? e(p.name) : "Illustrated evergreen mountains and lake beneath a golden sun"}"></div><i aria-hidden="true">✦</i><figcaption>${e(p.year)} &nbsp; / &nbsp; ${e(p.semester)}</figcaption></figure></section>
 <section class="band"><div class="row between"><h2>Featured skills</h2><a class="text" href="skills.html">All skills ↗</a></div><div class="row tech">${tech.map((x) => `<a href="skills.html?q=${encodeURIComponent(x)}">${e(x)}</a>`).join("")}</div></section>
 <section class="band"><div class="row between"><h2>Selected projects</h2><a class="text" href="projects.html">All projects ↗</a></div>${catalogue(selected, true)}</section>
@@ -32,7 +32,10 @@ function home({ profile: p, skills, projects }) {
     ),
   );
   let i = 0;
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+  if (
+    p.roles.length > 1 &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
     setInterval(
       () =>
         $(".role").fadeOut(220, function () {
@@ -45,7 +48,7 @@ function home({ profile: p, skills, projects }) {
 }
 function about({ profile: p }) {
   $("main").append(
-    `<section class="split"><aside><h2>Introduction</h2><p>${e(p.intro)}</p><div id="more" hidden><h3>Career objective</h3><p>${e(p.objective)}</p>${facts({ "Professional interests": p.interests })}</div><button class="text" aria-expanded="false">Read more</button></aside><article><h2>Biodata</h2>${facts({ "Full name": p.name, "Engineering studies": p.course, College: p.college, University: p.university, Status: [p.semester, p.year], City: p.city, Languages: p.languages, "Interests and hobbies": p.hobbies, Strengths: p.strengths })}</article></section>`,
+    `<section class="split"><aside><img class="bio-photo" src="${url(p.portrait)}" alt="${e(p.name)}"><h2>Introduction</h2><p>${e(p.intro)}</p><div id="more" hidden>${p.objective ? `<h3>Career objective</h3><p>${e(p.objective)}</p>` : ""}${facts({ "Professional interests": p.interests })}</div><button class="text" aria-expanded="false">Read more</button></aside><article><div class="row between"><h2>Biodata</h2><a class="text" href="edit.html">Edit Profile ↗</a></div>${facts({ "Full name": p.name, "Engineering studies": p.course, College: p.college, University: p.university, Status: [p.semester, p.year], "Professional title": p.roles[0], "Date of birth": p.birth, Location: p.city, Qualifications: p.qualifications, "Technical skills": p.technical, Certifications: p.certifications, Achievements: p.achievements, Email: p.email, Phone: p.phone, LinkedIn: p.linkedin, GitHub: p.github, Languages: p.languages, "Interests and hobbies": p.hobbies, Strengths: p.strengths })}</article></section>`,
   );
   $("#more")
     .removeAttr("hidden")
@@ -62,6 +65,27 @@ function about({ profile: p }) {
 async function start() {
   const page = document.body.dataset.page;
   const data = await load();
+  const p = data.profile;
+  if (p.technical) {
+    data.skills = data.skills.filter((x) => p.technical.includes(x.name));
+    for (const name of p.technical)
+      if (!data.skills.some((x) => x.name === name))
+        data.skills.push({
+          name,
+          category: "Additional skills",
+          icon: name.slice(0, 2),
+          description: "",
+        });
+  }
+  for (const [key, category] of [
+    ["certifications", "Certifications"],
+    ["achievements", "Achievements"],
+  ]) {
+    for (const name of p[key] || [])
+      data.achievements.push({ name, category, description: "" });
+  }
+  data.achievements = data.achievements.filter((x) => x.name);
+  document.title = document.title.split(" | ")[0] + " | " + p.name;
   navigation(data.profile, page);
   search(data);
   const titles = {

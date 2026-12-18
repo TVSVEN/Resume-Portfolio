@@ -6,6 +6,8 @@ export default function ({
   achievements: a,
   education,
 }) {
+  if (p.resumePDF)
+    return import("./viewer.js").then((module) => module.viewer(p.resumePDF));
   const groups = [...new Set(skills.map((x) => x.category))];
   const blocks = {
     "Professional summary": e(p.intro),

@@ -307,3 +307,114 @@ figcaption:after {
     letter-spacing: 0.08em;
   }
 }
+
+/* Keep the portrait at its native proportions in both frames. */
+.frame img[src$="portrait.jpg"] {
+  aspect-ratio: auto;
+  height: auto;
+}
+.frame:has(img[src$="portrait.jpg"]) {
+  background: white;
+  border-radius: 50% 50% 2px 2px / 46% 46% 2px 2px;
+  padding-top: 7%;
+}
+.frame img[src$="portrait.jpg"] {
+  border-radius: 45% 45% 2px 2px / 37% 37% 2px 2px;
+}
+.bio-photo {
+  width: min(100%, 390px);
+  height: auto;
+  margin: 0 0 30px;
+  padding: 7px;
+  border: 1px solid var(--gold);
+}
+.intro .row {
+  gap: 12px;
+}
+.intro .btn {
+  padding: 12px 14px;
+}
+.viewer-tools {
+  margin: 0 0 20px;
+  gap: 14px;
+}
+.viewer-tools output {
+  margin: 0;
+  min-width: 46px;
+  text-align: center;
+}
+.viewer-tools strong {
+  margin-right: auto;
+}
+.viewer {
+  height: 78vh;
+  overflow: auto;
+  background: var(--line);
+  padding: 24px;
+  border: 1px solid var(--line);
+}
+.viewer canvas {
+  display: block;
+  width: var(--page, 800px);
+  height: auto;
+  margin: 0 auto 22px;
+  box-shadow: 0 4px 12px #182b421a;
+}
+.viewer-tools button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media print {
+  .viewer-tools {
+    display: none !important;
+  }
+  body[data-page="resume"] main {
+    padding: 0;
+    min-height: 0;
+  }
+  .viewer {
+    overflow: visible;
+    height: auto;
+    padding: 0;
+    border: none;
+    background: white;
+  }
+  .viewer canvas {
+    width: 100%;
+    box-shadow: none;
+    margin: 0;
+    break-inside: avoid;
+  }
+  .viewer canvas + canvas {
+    break-before: page;
+  }
+}
+
+.editor {
+  max-width: 900px;
+}
+.editor #login {
+  max-width: 650px;
+}
+.editor h2 {
+  margin-top: 36px;
+}
+.editor input[type="checkbox"] {
+  accent-color: var(--sage);
+}
+.editor #status {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  color: var(--sage);
+  padding: 12px 0;
+}
+.editor form .row {
+  margin-top: 22px;
+}
+.editor form[hidden] {
+  display: none;
+}
+.editor textarea {
+  min-height: 110px;
+}
