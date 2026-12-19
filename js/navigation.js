@@ -8,11 +8,11 @@ export function navigation(p, page) {
   };
   const link = (file) => {
     const title = pages[file];
-    return `<a href="${file}.html${file === "biodata" ? "?v=10" : ""}" ${file === page ? 'aria-current="page"' : ""}>${title}</a>`;
+    return `<a href="${file}.html${file === "biodata" ? "?v=11" : ""}" ${file === page ? 'aria-current="page"' : ""}>${title}</a>`;
   };
   const primary = ["index", "biodata", "projects-achievements", "resume"];
   $("header").html(
-    `<progress aria-label="Reading progress" max="1" value="0"></progress><div class="wrap row"><a class="logo" aria-label="Home" href="index.html">TS<span>.</span></a><nav>${primary.map(link).join("")}</nav><div class="row tools"><button id="search" aria-label="Search portfolio" title="Search (Ctrl + K)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button><button id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 2 10 10 0 1 0 21 14Z"/></svg></button></div></div>`,
+    `<progress aria-label="Reading progress" max="1" value="0"></progress><div class="wrap row"><a class="logo" aria-label="Home" href="index.html">TVS<span>.</span></a><nav>${primary.map(link).join("")}</nav><div class="row tools"><button id="search" aria-label="Search portfolio" title="Search (Ctrl + K)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button><button id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 2 10 10 0 1 0 21 14Z"/></svg></button></div></div>`,
   );
   const root = document.documentElement;
   function theme() {

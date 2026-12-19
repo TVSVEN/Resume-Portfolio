@@ -84,7 +84,7 @@ export function digital(p, preview = false) {
     .join("");
   return `<article class="digital"><div class="cv-head">
  <img src="${url(p.portrait)}" alt="${e(p.name)}">
- <div><div class="eyebrow">${e(p.roles[0])}</div><h1>${e(p.name)}<span>.</span></h1><p>${e(p.intro)}</p>
+ <div><div class="eyebrow">${e(p.roles[0])}</div><h1>${e(p.name)}</h1><p>${e(p.intro)}</p>
  <div class="row">${contact}${preview ? "" : actions(p)}${preview ? "" : '<button class="btn print-digital">Print / Save PDF</button>'}</div></div></div>
  <div class="cv-columns"><aside>
  ${timeline("Education", p.qualifications?.split("\n").filter(Boolean))}

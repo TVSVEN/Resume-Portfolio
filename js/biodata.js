@@ -1,7 +1,7 @@
 import { e, url, facts, read, copy } from "./data-loader.js?v=8";
 import { contacts, isEmail } from "./links.js?v=8";
 import education from "./education.js?v=8";
-import { editBio } from "./draft.js?v=10";
+import { editBio } from "./draft.js?v=11";
 const sections = {
   personal: "Personal Profile",
   education: "Educational Qualifications",
@@ -36,7 +36,7 @@ export default function biodata({ profile, education: academic }) {
       .join("");
     $("#bio")
       .html(`${mode ? `<div class="draft-note">${mode} · Visible only in this browser</div>` : ""}
- <section id="personal"><div class="bio-head"><img src="${url(p.portrait)}" alt="${e(p.name)}"><div><div class="eyebrow">Personal profile</div><h1>${e(p.name)}<span>.</span></h1><strong>${e(p.roles[0])}</strong><p>${e(p.introduction)}</p></div></div>
+ <section id="personal"><div class="bio-head"><img src="${url(p.portrait)}" alt="${e(p.name)}"><div><div class="eyebrow">Personal profile</div><h1>${e(p.name)}</h1><strong>${e(p.roles[0])}</strong><p>${e(p.introduction)}</p></div></div>
  ${facts({ "Academic status": [p.semester, p.year].filter(Boolean), Location: p.city, "Date of birth": p.birth, Languages: p.languages, Strengths: p.strengths, Hobbies: p.hobbies, "Professional interests": p.interests, Internships: p.availability })}
  ${emailRows ? `<dl id="emails">${emailRows}</dl>` : ""}
  ${contacts({ ...p, email: null })}</section>

@@ -5,7 +5,7 @@ const owner = "TVSVEN",
 const useVault = false;
 const el = (id) => document.getElementById(id);
 const status = (message) => (el("status").textContent = message);
-import { digital, academicLines, activityLines } from "./digital.js?v=8";
+import { digital, academicLines, activityLines } from "./digital.js?v=11";
 const fields = {
   work: [
     "Experience · one per line (period | role | organisation | description)",
