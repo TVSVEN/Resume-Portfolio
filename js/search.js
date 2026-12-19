@@ -13,7 +13,10 @@ export function search({ projects, skills, education, achievements, profile }) {
     profile.college,
     profile.languages,
   ]);
-  add("biodata", "Contact information", "contact", [
+  add("biodata", "Email and professional links", "personal", [
+    "email",
+    profile.collegeEmail,
+    profile.personalEmail,
     "contact",
     profile.linkedin,
     profile.github,

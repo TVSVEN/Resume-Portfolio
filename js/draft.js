@@ -1,7 +1,8 @@
 import { e, modal, notice } from "./data-loader.js?v=8";
 const fields = {
   name: "Full name",
-  email: "Email address",
+  collegeEmail: "College email",
+  personalEmail: "Personal email",
   introduction: "Personal introduction",
   roles: "Professional titles",
   semester: "Current semester",
@@ -34,7 +35,7 @@ export function editBio(current, apply) {
      const array = Array.isArray(p[key]);
      const type = ["github", "linkedin"].includes(key)
        ? "url"
-       : key === "email"
+       : key.endsWith("Email")
          ? "email"
          : key === "introduction"
            ? "textarea"
@@ -44,9 +45,7 @@ export function editBio(current, apply) {
        key,
        array ? p[key].join(", ") : p[key],
        type,
-       ["name", "roles", "college", "course", "university"].includes(
-         key,
-       )
+       ["name", "roles", "college", "course", "university"].includes(key)
          ? "required"
          : type === "url"
            ? 'pattern="https://.+"'
@@ -92,9 +91,7 @@ export function editBio(current, apply) {
     for (const k in fields)
       profile[k] = Array.isArray(p[k]) ? list(k) : value(k) || null;
     if (!profile.name || !profile.roles.length)
-      return $("#draft-status").text(
-        "Enter a name and professional title.",
-      );
+      return $("#draft-status").text("Enter a name and professional title.");
     education.cgpa = number("cgpa");
     education.terms.forEach((t, i) => {
       t.sgpa = number("sgpa" + i);

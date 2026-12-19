@@ -46,7 +46,9 @@ const fields = {
 const personal = {
   birth: ["Date of birth", "date"],
   city: ["Location"],
-  email: ["Email address", "email"],
+  email: ["Contact page and résumé email", "email"],
+  collegeEmail: ["College email (Bio-Data)", "email"],
+  personalEmail: ["Personal email (Bio-Data)", "email"],
   phone: ["Contact number", "tel"],
   linkedin: ["LinkedIn profile", "url"],
   github: ["GitHub profile", "url"],

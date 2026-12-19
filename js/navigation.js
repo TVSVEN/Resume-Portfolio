@@ -3,14 +3,12 @@ export function navigation(p, page) {
   const pages = {
     index: "Home",
     biodata: "Bio-Data",
-    skills: "Skills",
     "projects-achievements": "Projects &amp; Achievements",
     resume: "Resume",
-    contact: "Contact",
   };
   const link = (file) => {
     const title = pages[file];
-    return `<a href="${file}.html" ${file === page ? 'aria-current="page"' : ""}>${title}</a>`;
+    return `<a href="${file}.html${file === "biodata" ? "?v=10" : ""}" ${file === page ? 'aria-current="page"' : ""}>${title}</a>`;
   };
   const primary = ["index", "biodata", "projects-achievements", "resume"];
   $("header").html(
@@ -30,7 +28,7 @@ export function navigation(p, page) {
     theme();
   });
   $("footer").html(
-    `<div class="wrap row"><small>© ${new Date().getFullYear()} ${e(p.name)}</small>${Object.keys(pages).slice(1).map(link).join("")}${[
+    `<div class="wrap row"><small>© ${new Date().getFullYear()} ${e(p.name)}</small>${primary.slice(1).map(link).join("")}${[
       "GitHub",
       "LinkedIn",
     ]
