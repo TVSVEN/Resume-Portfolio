@@ -31,7 +31,7 @@ The separate Owner publishing link opens edit.html. That workflow requires a TVS
 | File | What to change |
 | --- | --- |
 | data/profile.json | Identity, portrait, contact fields, interests, technical skill selection, résumé highlights and PDF path. The intro field contains the career objective. |
-| data/education.json | Academic stages, coursework, results, CGPA and semester records. Store unknown numeric values as null. Both digital résumé and Bio-Data use these stages. |
+| data/education.json | Academic stages, coursework, results and overall CGPA. Store unknown numeric values as null. Both digital résumé and Bio-Data use these stages. |
 | data/skills.json | Skill catalogue, category, description, icon abbreviation and optional confirmed level. Include the name in profile.technical for display. |
 | data/projects.json | Projects, domains, filters, features, status, images and optional HTTPS links. Use unique names for comparisons and history. |
 | data/achievements.json | Events, achievements and coursework. Use confirmed only for verified records. Only approved public certificate paths should be set. A project field matching a project name enables a details shortcut. |

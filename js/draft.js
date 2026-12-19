@@ -55,7 +55,6 @@ export function editBio(current, apply) {
    .join("")}</div>
  <h3>Academic records</h3>
  ${a.stages.map((s, i) => `<fieldset><legend>${e(s.title)}</legend>${i ? field("Institution", "school" + i, s.school) : ""}${field("Qualification", "title" + i, s.qualification)}${field("Year", "year" + i, s.year)}${i ? field("Result", "result" + i, s.result) : score("Overall CGPA", "cgpa", a.cgpa)}${field("Coursework · comma separated", "courses" + i, s.coursework.join(", "))}</fieldset>`).join("")}
- <div class="grid">${a.terms.map((t, i) => `<div>${score("Semester " + t.semester + " SGPA", "sgpa" + i, t.sgpa)}${field("Semester " + t.semester + " credits", "credits" + i, t.credits, "number", 'min="0" step="0.5"')}</div>`).join("")}</div>
  <div class="row draft-actions"><button value="save" class="btn primary">Save</button><button value="preview" class="btn">Preview</button><button type="button" id="discard">Cancel</button><button type="button" id="reset">Reset</button><button value="export">Export JSON</button></div><p id="draft-status" role="status"></p></form>`,
   );
   const d = document.querySelector("dialog");
@@ -93,10 +92,7 @@ export function editBio(current, apply) {
     if (!profile.name || !profile.roles.length)
       return $("#draft-status").text("Enter a name and professional title.");
     education.cgpa = number("cgpa");
-    education.terms.forEach((t, i) => {
-      t.sgpa = number("sgpa" + i);
-      t.credits = number("credits" + i);
-    });
+    delete education.terms;
     education.stages.forEach((s, i) => {
       if (i) {
         s.school = value("school" + i);

@@ -276,7 +276,7 @@ el("profile").onsubmit = async (event) => {
     const lines = (data.qualifications || "").split("\n");
     if (lines.length !== academic.stages.length)
       return status(
-        "Keep one row per academic stage. Use Edit Bio-Data for semester scores.",
+        "Keep one row per academic stage. Use Edit Bio-Data to update the overall CGPA.",
       );
     for (const [i, line] of lines.entries()) {
       const parts = line.split("|").map((x) => x.trim());

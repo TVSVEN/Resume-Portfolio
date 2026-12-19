@@ -31,15 +31,15 @@ Six independent HTML documents share CSS and JavaScript modules. Each document i
 | Storage | js/theme.js, js/projects.js, js/draft.js | Use JSON.stringify and JSON.parse with LocalStorage for theme, recent projects and drafts |
 | Navigation | js/navigation.js, js/search.js, js/redirect.js | Ctrl+K search, query parameters, section anchors and compatibility redirects |
 
-## Academic calculations
+## Academic summary
 
-Each valid SGPA from 0 to 10 produces a bar with width equal to SGPA divided by 10 times 100 percent. Unknown marks remain blank. If an overall CGPA is unavailable and graded terms have positive credit counts, a weighted estimate divides the sum of SGPA times credits by the sum of credits. The estimate is labelled separately.
+Home, Bio-Data and the digital résumé read the overall CGPA from data/education.json.
 
 ## Deployment and evaluation
 
 Publish only reviewed public files. Push to main and configure GitHub Pages to publish from the root of that branch. Wait for deployment, then test the HTTPS site in a fresh browser. See README.md for editing and export instructions.
 
-For a lab demonstration, open Bio-Data and enter a temporary SGPA in Preview. Reset the draft before leaving the computer. Search for Smart India Hackathon 2026, select the Hackathons tab, and follow the Agent Forge link to LoanDocVerify. Compare two projects and reopen one from history. Finally, print the digital résumé, inspect both public PDF pages and try submitting an incomplete contact form.
+For a lab demonstration, open Bio-Data and preview a change to the overall CGPA. Reset the draft before leaving the computer. Search for Smart India Hackathon 2026, select the Hackathons tab, and follow the Agent Forge link to LoanDocVerify. Compare two projects and reopen one from history. Finally, print the digital résumé, inspect both public PDF pages and try submitting an incomplete contact form.
 
 ## Learning outcomes and conclusion
 

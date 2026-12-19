@@ -29,31 +29,5 @@
     }
   ],
   "cgpa": 8.26,
-  "terms": [
-    {
-      "semester": 1,
-      "sgpa": null,
-      "credits": null
-    },
-    {
-      "semester": 2,
-      "sgpa": null,
-      "credits": null
-    },
-    {
-      "semester": 3,
-      "sgpa": null,
-      "credits": null
-    },
-    {
-      "semester": 4,
-      "sgpa": null,
-      "credits": null
-    },
-    {
-      "semester": 5,
-      "sgpa": null,
-      "credits": null
-    }
-  ]
+  "terms": []
 }

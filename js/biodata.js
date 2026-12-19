@@ -1,7 +1,7 @@
 import { e, url, facts, read, copy } from "./data-loader.js?v=8";
 import { contacts, isEmail } from "./links.js?v=8";
-import education from "./education.js?v=8";
-import { editBio } from "./draft.js?v=11";
+import education from "./education.js?v=12";
+import { editBio } from "./draft.js?v=12";
 const sections = {
   personal: "Personal Profile",
   education: "Educational Qualifications",
