@@ -1,67 +1,46 @@
 # Web Technology Programming Assignment 1
-## Multi-page personal resume and biodata website
+## Six-page personal portfolio and digital résumé
 
-Thejas Sudhakaran · Computer Science and Engineering · CMR Institute of Technology, Bengaluru · 5th semester · 2026–2027
+Thejas Venkatesh Sudhakaran · Computer Science and Engineering · CMR Institute of Technology, Bengaluru
 
-[Open the verified website](https://tvsven.github.io/Resume-Portfolio/) · [View source](https://github.com/TVSVEN/Resume-Portfolio)
+[Public website](https://tvsven.github.io/Resume-Portfolio/) · [Repository](https://github.com/TVSVEN/Resume-Portfolio)
 
-## Objective
+## Objective and problem statement
 
-Build a public, accessible portfolio that demonstrates HTML5, CSS3, JavaScript, JSON and jQuery through a practical resume.
+Present an academic profile, technical work and professional contact options in a browser. Reduce repeated navigation and let a student demonstrate changes without publishing personal information. Keep a printable résumé available to recruiters.
 
-## Problem statement
+## Architecture
 
-A student needs to present education, skills and project work across independent pages. Recruiters also need a concise printable version. Updating the same records by hand in several documents can lead to inconsistencies. This project uses one set of JSON files to populate multiple views.
+Six independent HTML documents share CSS and JavaScript modules. Each document identifies its page through the body data-page attribute. The main module loads five JSON sources concurrently, builds common navigation and search, and calls a page renderer. GitHub Pages serves static files. All rendering, filtering, validation and animations run on the client.
 
-## Architecture and technologies
+## Implementation map
 
-Each navigation link requests a separate HTML document. The browser applies shared style sheets, loads preferences and runs the main JavaScript module. Fetch requests for four JSON files run concurrently. The module reads the body’s data-page attribute and calls the page renderer. A new page rebuilds the common navigation and search index. GitHub Pages only serves files.
-
-For example, changing the name of a featured project changes the home list, project catalogue, search results and resume after the updated JSON is published. The browser keeps a small list of recently viewed names locally. No visitor account is involved.
-
-## Implementation and page guide
-
-| Concept | Files | Demonstration |
+| Concept | Files | Viva demonstration |
 | --- | --- | --- |
-| HTML5 structure | All HTML files, js/navigation.js | Header, main, navigation links, footer, reading progress and native dialog |
-| Home | index.html, js/main.js | Figure with caption, animated roles, featured records and a copyable profile |
-| Biodata | about.html, js/main.js | Definition lists and a jQuery control to expand the career objective |
-| Academic timeline | education.html, js/education.js | Ordered list, expandable details and an accessible results table. Bar width equals SGPA divided by ten times 100%. Missing grades stay blank. |
-| Academic calculation | data/education.json, js/education.js | For graded semesters with credits, divide the sum of SGPA times credits by total credits. This estimate is separate from an official CGPA. |
-| Projects | projects.html, js/projects.js | Filter and sort records, inspect details, open a screenshot gallery when available and compare two or three items in a table. A Set prevents duplicate selections. |
-| Experience | achievements.html, js/achievements.js | Filter six sections and expand entries. Approved certificate paths enable preview and download. |
-| Resume | resume.html, js/resume.js, css/print.css | Combine records in one A4 view. Print media rules expand collapsed content and remove site controls. The browser provides PDF output. |
-| Contact | contact.html, js/contact.js | Validate trimmed values, email format and a 20-character minimum. Copy a message or open the visitor’s email client when a recipient is configured. |
-| CSS3 | css/themes.css, css/style.css, css/layouts.css | Variables, local fonts, Flexbox, Grid, clamp, media queries, pseudo-elements, transitions and keyframes |
-| JavaScript and JSON | js/data-loader.js, data/*.json | Fetch, await, response.json(), error handling and safe text interpolation. JSON objects contain arrays of records and nested lists. |
-| Browser storage | js/theme.js, js/data-loader.js, js/projects.js | JSON.stringify converts values to text. JSON.parse reconstructs theme and history preferences. |
-| Search and accessibility | js/search.js, js/navigation.js | Ctrl+K opens a search dialog, matching links pass a query to independent pages and Escape closes the dialog. |
-| jQuery | assets/libraries/jquery.min.js, js/animations.js, js/main.js, js/data-loader.js | Delegated events, slideToggle, slideUp, slideDown, fadeIn, fadeOut and animate. Reduced motion disables animation. |
+| HTML5 | index.html, biodata.html, skills.html, projects-achievements.html, resume.html, contact.html | Separate documents, semantic header and footer, navigation, headings, progress, native forms and dialogs |
+| CSS3 | css/themes.css, css/style.css, css/layouts.css, css/sections.css, css/print.css | Custom properties, Grid, Flexbox, responsive type, sticky navigation, reduced motion and print page breaks |
+| JavaScript and JSON | js/main.js, js/data-loader.js, data/*.json | Fetch and Promise.all, error retry, arrays, objects, text escaping and optional fields |
+| Home | js/main.js | Rotate professional roles, link to education and featured categories, copy a profile summary |
+| Bio-Data | js/biodata.js, js/education.js, js/links.js | Scroll to subsections, highlight the active one, expand the academic timeline, show results and professional contacts |
+| Local editing | js/draft.js | Preview, save a browser-only draft, reset and download JSON via Blob. No automatic publication occurs. |
+| Skills | js/skills.js | Filter and reduce skill records into named groups |
+| Projects & Achievements | js/showcase.js, js/groups.js, js/projects.js | Search across separate JSON sources, filter by category and year, sort projects, open native dialogs and compare a Set of up to three selections |
+| Resume | js/resume.js, js/digital.js, js/viewer.js | Combine confirmed activities and academic records, render the public PDF using PDF.js, zoom, print or download |
+| Contact | js/contact.js, js/links.js | Validate five fields, count characters, copy the enquiry or open a mail client when an email is configured |
+| jQuery | js/animations.js, js/biodata.js, js/data-loader.js | Event delegation, slideToggle, fadeIn, fadeOut, animated scrolling and result transitions |
+| Storage | js/theme.js, js/projects.js, js/draft.js | Use JSON.stringify and JSON.parse with LocalStorage for theme, recent projects and drafts |
+| Navigation | js/navigation.js, js/search.js, js/redirect.js | Ctrl+K search, query parameters, section anchors and compatibility redirects |
 
-## Public hosting procedure
+## Academic calculations
 
-1. Review all public files and exclude private data, local browser tests and credentials.
-2. Commit the static files to main and push to the public TVSVEN/Resume-Portfolio repository.
-3. In Settings → Pages, publish from the main branch and root folder. The .nojekyll file allows static file delivery.
-4. Check the Pages deployment, then open the HTTPS link in a fresh browser context. Verify the JSON requests and navigate across the pages.
-5. Push subsequent changes to main. See [README.md](README.md) for file locations and update commands.
+Each valid SGPA from 0 to 10 produces a bar with width equal to SGPA divided by 10 times 100 percent. Unknown marks remain blank. If an overall CGPA is unavailable and graded terms have positive credit counts, a weighted estimate divides the sum of SGPA times credits by the sum of credits. The estimate is labelled separately.
 
-## Evaluation and testing
+## Deployment and evaluation
 
-The public home page returned HTTP 200. The hosted pages, styles, scripts, data, images, fonts, sitemap and robots file were checked. A missing path returned 404. A Chrome run exercised the live site. Local tests used Chrome, Edge, Firefox and Playwright WebKit on Windows. WebKit gives engine-level coverage only. Native Safari, macOS and Linux remain untested.
+Publish only reviewed public files. Push to main and configure GitHub Pages to publish from the root of that branch. Wait for deployment, then test the HTTPS site in a fresh browser. See README.md for editing and export instructions.
 
-All seven pages were checked for horizontal overflow at 1280×720, 1366×768, 1440×900, 1536×864, 1920×1080 and 2560×1440. Browser checks covered navigation, theme persistence, accordions, Ctrl+K, Escape, search, sorting, filtering, comparison, project history and form errors. Chrome generated a one-page A4 PDF. No console errors appeared during those runs.
+For a lab demonstration, open Bio-Data and enter a temporary SGPA in Preview. Reset the draft before leaving the computer. Search for Smart India Hackathon 2026, select the Hackathons tab, and follow the Agent Forge link to LoanDocVerify. Compare two projects and reopen one from history. Finally, print the digital résumé, inspect both public PDF pages and try submitting an incomplete contact form.
 
-For a short demonstration, search for FinSight with Ctrl+K. Clear the project query and choose two projects to compare. Open one project, reload and show the recent list. Finally collapse a resume section and use print preview to show that its content is still included.
+## Learning outcomes and conclusion
 
-## Learning outcomes
-
-- Explain why independent HTML files can share JavaScript modules and data.
-- Trace a JSON record through filtering, rendering and browser storage.
-- Distinguish client-side validation from message delivery.
-- Apply print styling and test a static deployment independently of the development computer.
-
-## Conclusion
-
-The public portfolio presents one academic profile through seven pages and a print view. The site keeps unconfirmed scores, contact information and certificate files out of the published records. Original illustrations stand in for unavailable photographs and screenshots.
-
+The project demonstrates how multiple HTML pages can render consistent views from shared JSON. It distinguishes browser storage from public deployment, local validation from message delivery, and live digital content from a fixed PDF snapshot.

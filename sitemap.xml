@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tvsven.github.io/Resume-Portfolio/</loc></url>
-  <url><loc>https://tvsven.github.io/Resume-Portfolio/about.html</loc></url>
-  <url><loc>https://tvsven.github.io/Resume-Portfolio/education.html</loc></url>
-  <url><loc>https://tvsven.github.io/Resume-Portfolio/projects.html</loc></url>
-  <url><loc>https://tvsven.github.io/Resume-Portfolio/achievements.html</loc></url>
+  <url><loc>https://tvsven.github.io/Resume-Portfolio/biodata.html</loc></url>
+  <url><loc>https://tvsven.github.io/Resume-Portfolio/skills.html</loc></url>
+  <url><loc>https://tvsven.github.io/Resume-Portfolio/projects-achievements.html</loc></url>
   <url><loc>https://tvsven.github.io/Resume-Portfolio/resume.html</loc></url>
   <url><loc>https://tvsven.github.io/Resume-Portfolio/contact.html</loc></url>
 </urlset>

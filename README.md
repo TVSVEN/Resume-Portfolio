@@ -1,70 +1,45 @@
-# Thejas Sudhakaran · Resume portfolio
+# Thejas Venkatesh Sudhakaran · Portfolio
 
-[Open the live website](https://tvsven.github.io/Resume-Portfolio/) · [Assignment and viva guide](ASSIGNMENT.md)
+[Open the website](https://tvsven.github.io/Resume-Portfolio/) · [Assignment guide](ASSIGNMENT.md)
 
-A seven-page static site for Web Technology Programming Assignment 1. The site uses locally served fonts, jQuery and original SVG illustrations. No build step, database or application server is required.
+## Pages
 
-## Project structure
-
-```text
-RESUME/
-├── index.html, about.html, education.html
-├── projects.html, achievements.html, resume.html, contact.html, 404.html
-├── data/
-│   ├── profile.json, education.json
-│   └── projects.json, achievements.json
-├── js/
-│   ├── main.js, data-loader.js, navigation.js, theme.js, search.js
-│   ├── education.js, projects.js, achievements.js
-│   └── resume.js, contact.js, animations.js
-├── css/
-│   └── themes.css, style.css, layouts.css, print.css
-├── assets/
-│   ├── fonts/       Inter and Playfair Display WOFF2 files and licences
-│   ├── icons/       ts.svg
-│   ├── images/      landscape.svg and cover0.svg through cover4.svg
-│   ├── libraries/   jquery.min.js (3.7.1, MIT)
-│   ├── certificates/    .gitkeep
-│   └── documents/       .gitkeep
-├── .gitignore, .nojekyll, sitemap.xml, robots.txt
-└── README.md, ASSIGNMENT.md
-```
-
-## Personalise the site
-
-Everything committed here is public, including its history. Publish only approved material. Keep the JSON keys and value types intact. Use null for optional text or numbers and [] for empty lists. Save as UTF-8 without trailing commas.
-
-| File | Changes |
+| Page | Purpose |
 | --- | --- |
-| [profile.json](data/profile.json) | Update academic status, introduction, objectives and rotating roles. Set city, availability, languages, hobbies and strengths when known. Add a public email to enable email copying and mailto. Use full HTTPS profile URLs for github and linkedin. Set portrait to assets/images/portrait.jpg after adding a photo. |
-| [education.json](data/education.json) | Edit school details, coursework and achievements. Add semester records as needed. Use numeric SGPA from 0 to 10 and positive credits. An explicit cgpa takes precedence over the estimated credit-weighted average of recorded grades. |
-| [projects.json](data/projects.json) | Supply stack, learning, status, github and demo when verified. Add public image paths to screenshots. The first replaces the illustrated cover. Keep names unique for comparison and history. |
-| [achievements.json](data/achievements.json) | Keep entries in desired timeline order. Add dates and descriptions, replace empty entries and set confirmed only after verification. Update wording when status changes. Link an approved PDF or image via certificate only after reviewing it for personal data. |
+| [Home](index.html) | Portrait, career objective, education and selected work |
+| [Bio-Data](biodata.html) | Personal profile, goals, academic timeline, grades, professional links and browser drafts |
+| [Skills](skills.html) | Search and category filtering |
+| [Projects & Achievements](projects-achievements.html) | Project comparison, event timeline and six category tabs |
+| [Resume](resume.html) | Digital résumé, print view and public PDF |
+| [Contact](contact.html) | Enquiry composer with validation and copy or mailto actions |
 
-Use Resume → Save Resume as PDF and select A4. Disable browser headers and footers. To offer a fixed download, place the reviewed PDF under assets/documents and set resumePDF in profile.json. Replace that PDF after content changes. The print view always uses current JSON.
+The old About, Education, Projects and Achievements documents redirect to the new destinations. Keep these files for bookmarks. Use Ctrl+K for site search and Escape to dismiss dialogs.
 
-## Update GitHub Pages
+## Edit Bio-Data
 
-Edit a file on GitHub and commit to main, or use the local checkout. For example, after updating the profile, run
+1. Select Edit Bio-Data on the profile page. Preview temporarily displays changes. Open the editor again to keep editing.
+2. Save writes a draft to LocalStorage in this browser only. Cancel discards the current form changes. Reset removes the browser draft and restores the published data. Clearing site storage also removes the draft.
+3. Export JSON downloads bio-data.json with profile and education objects. Review every field for privacy. To publish, put the contents of each object in its corresponding file under data, without the outer wrapper. Avoid overwriting newer changes from another device.
+4. Commit the reviewed changes to main and check the Pages deployment. Local drafts do not sync across devices. Reset your draft to see public changes.
 
-```sh
-git add data/profile.json
-git commit -m "Update profile"
-git push origin main
-```
+Never enter confidential information on a shared computer. LocalStorage is readable by anyone using the same browser profile. The draft editor is independent of GitHub authentication. It has no ability to publish.
 
-Stage any new public assets too. Check the Pages workflow under Actions and reload the published page. If moving the site, update the base path in 404.html and the URLs in sitemap.xml and robots.txt. The repository robots.txt only controls crawlers if served at the domain root.
+The separate Owner publishing link opens edit.html. That workflow requires a TVSVEN fine-grained GitHub token restricted to Resume-Portfolio with Contents read and write access. It updates repository files through GitHub and triggers a Pages rebuild. Use only the trusted HTTPS site. Never commit or share a token. File changes can create separate commits. Review repository history if interrupted. A public commit cannot be made private by hiding a field later.
 
-For optional local testing, serve the repository root over HTTP. Opening HTML directly from disk can block ES modules and Fetch. Use Ctrl+K to search and Escape to close dialogs. Theme and recent projects stay in local browser storage. The contact form never stores or sends messages itself.
+## Data and assets
 
+| File | What to change |
+| --- | --- |
+| data/profile.json | Identity, portrait, contact fields, interests, technical skill selection, résumé highlights and PDF path. The intro field contains the career objective. |
+| data/education.json | Academic stages, coursework, results, CGPA and semester records. Store unknown numeric values as null. Both digital résumé and Bio-Data use these stages. |
+| data/skills.json | Skill catalogue, category, description, icon abbreviation and optional confirmed level. Include the name in profile.technical for display. |
+| data/projects.json | Projects, domains, filters, features, status, images and optional HTTPS links. Use unique names for comparisons and history. |
+| data/achievements.json | Events, achievements and coursework. Use confirmed only for verified records. Only approved public certificate paths should be set. A project field matching a project name enables a details shortcut. |
 
+Use UTF-8 and valid JSON. Place approved photographs and screenshots under assets/images and certificates under assets/certificates. The public two-page PDF under assets/documents is a snapshot of the public digital résumé. It is separate from the private original. After changing public records, open Resume, choose Print / Save PDF, select A4 with browser headers and footers disabled, review both pages, then replace the public PDF. Changing profile visibility does not redact a PDF.
 
-## Owner editing
+## Code and hosting
 
-From About, open Edit Profile. Create an expiring fine-grained token for TVSVEN at https://github.com/settings/personal-access-tokens/new. Select only Resume-Portfolio with Contents read and write access. Enter the token only on the trusted editor page. Never share or commit it. Click Edit, update details, then Save. Cancel clears the session. Wait for the Pages deployment and refresh.
+The js directory holds shared loading, navigation, search, animations, theme and page-specific modules. css contains themes, style, layouts, sections and print rules. Fonts, jQuery and PDF.js are local. No build or application server is needed. For optional local testing, use HTTP rather than opening files directly.
 
-Public saves update data/profile.json on main. Unchecked personal fields are discarded. Previously published values remain in Git history. The editor cannot remove details from an uploaded document. The optional PDF input requires separate explicit approval. It publishes the original file and enables the two-page viewer, print, zoom and download controls. PDF.js and its licence are bundled in assets/libraries. Pull the latest main before making local changes after an online save.
-
-## Digital résumé
-
-The digital view and the editor preview use js/digital.js and shared data/profile.json. Edit one record per line using the field labels as guides. Remove a line to remove that record. Preview includes only the personal fields marked for publication. You can also replace the public portrait with a JPEG or PNG. File updates use separate GitHub commits, so check the repository if a save is interrupted. With no approved PDF, visitors can print the digital page or use their browser to save it. Uploading an approved original enables a separate PDF viewer and direct download.
+GitHub Pages serves main from the repository root with .nojekyll. Pull the latest main before editing locally. Stage only reviewed files, commit and push. Check the Pages workflow, the public URL and any updated downloads. When changing module dependencies, update version query strings together to avoid stale cached scripts. If relocating the site, update sitemap.xml, robots.txt and the base in 404.html.

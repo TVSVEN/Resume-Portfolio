@@ -1,11 +1,11 @@
-import { load, e, url, facts, copy } from "./data-loader.js?v=7.1";
-import { navigation } from "./navigation.js?v=7.1";
-import { search } from "./search.js?v=7.1";
-import { animate } from "./animations.js";
-import { actions } from "./digital.js";
-import { catalogue } from "./projects.js";
+import { load, e, url, facts, copy } from "./data-loader.js?v=8";
+import { navigation } from "./navigation.js?v=8";
+import { search } from "./search.js?v=8";
+import { animate } from "./animations.js?v=8";
 
-function home({ profile: p, projects }) {
+import { catalogue } from "./projects.js?v=8";
+
+function home({ profile: p, projects, achievements }) {
   const selected = projects.filter((x) => x.featured);
   const names = p.name.trim().split(/\s+/);
   const last = names.splice(-1);
@@ -15,9 +15,17 @@ function home({ profile: p, projects }) {
 <h1>${e(first)}<br>${e(last.join(" "))}<span>.</span></h1>
 <div class="role">${e(p.roles[0])}</div>
 <p>${e(p.intro)}</p>
-<div class="row">${p.resumePDF ? actions(p) : '<a class="btn primary" href="resume.html">Digital Resume →</a>'}<a class="btn" href="projects.html">Explore Projects <b>↗</b></a><a class="text" href="contact.html">Contact Me →</a></div></div>
+<div class="row"><a class="btn primary" href="resume.html">View Resume →</a><a class="btn" href="biodata.html">About Me</a><a class="btn" href="projects-achievements.html?tab=Projects">Explore Projects <b>↗</b></a><a class="text" href="contact.html">Contact Me →</a></div></div>
 <figure class="art"><div class="frame"><img src="${url(p.portrait) || "assets/images/landscape.svg"}" alt="${p.portrait ? e(p.name) : "Illustrated evergreen mountains and lake beneath a golden sun"}"></div><i aria-hidden="true">✦</i><figcaption>${e(p.year)} &nbsp; / &nbsp; ${e(p.semester)}</figcaption></figure></section>
-<section class="band"><div class="row between"><h2>Selected projects</h2><a class="text" href="projects.html">All projects ↗</a></div>${catalogue(selected, true)}</section>
+<div class="highlights band"><a href="biodata.html#education"><small>Education ↗</small>${e(p.course)}</a>${achievements
+    .filter((x) => x.featured || x.category === "Certifications")
+    .slice(0, 2)
+    .map(
+      (x) =>
+        `<a href="projects-achievements.html?tab=${encodeURIComponent(x.category)}"><small>${x.category === "Certifications" ? "Coursework" : e(x.category)} ↗</small>${e(x.name)}</a>`,
+    )
+    .join("")}</div>
+<section class="band"><div class="row between"><h2>Selected projects</h2><a class="text" href="projects-achievements.html?tab=Projects">All projects ↗</a></div>${catalogue(selected, true)}</section>
 <aside class="band"><h2>Profile at a glance</h2>${facts({ Studies: [p.course, p.semester].filter(Boolean).join(" · "), Interests: p.interests.slice(0, 3), Internships: p.availability })}<button class="btn" id="summary">Copy profile summary</button></aside>`);
   $("#summary").on("click", () =>
     copy(
@@ -46,42 +54,42 @@ function home({ profile: p, projects }) {
       4500,
     );
 }
-function about({ profile: p }) {
-  $("main").append(
-    `<section class="split"><aside><img class="bio-photo" src="${url(p.portrait)}" alt="${e(p.name)}"><h2>Career objective</h2><p>${e(p.intro)}</p><div id="more" hidden>${p.objective ? `<h3>Additional career goals</h3><p>${e(p.objective)}</p>` : ""}${facts({ "Professional interests": p.interests })}</div><button class="text" aria-expanded="false">Read more</button></aside><article><div class="row between"><h2>Biodata</h2><a class="text" href="edit.html">Edit Profile ↗</a></div>${facts({ "Full name": p.name, Degree: "B.E. · " + p.course, College: p.college, University: p.university, Status: [p.semester, p.year], "Professional title": p.roles[0], "Date of birth": p.birth, Location: p.city, Certifications: p.certifications, Achievements: p.achievements, Email: p.email, Phone: p.phone, LinkedIn: p.linkedin, GitHub: p.github, Languages: p.languages, "Interests and hobbies": p.hobbies, Strengths: p.strengths })}<a href="resume.html" class="text">View full résumé →</a></article></section>`,
-  );
-  $("#more")
-    .removeAttr("hidden")
-    .hide()
-    .next()
-    .on("click", function () {
-      let open = $(this).attr("aria-expanded") === "true";
-      $(this)
-        .text(open ? "Read more" : "Read less")
-        .attr("aria-expanded", !open);
-      $("#more").stop(true, true)[open ? "slideUp" : "slideDown"](220);
-    });
-}
 async function start() {
   const page = document.body.dataset.page;
   const data = await load();
   const p = data.profile;
+  data.skills = data.skills.filter(
+    (x) => !p.technical || p.technical.includes(x.name),
+  );
+  for (const name of p.technical || [])
+    if (!data.skills.some((x) => x.name === name))
+      data.skills.push({
+        name,
+        category: "Additional skills",
+        description: "",
+        icon: name.slice(0, 2),
+      });
   for (const [key, category] of [
     ["certifications", "Certifications"],
-    ["achievements", "Achievements"],
+    ["achievements", "Awards"],
+    ["activities", "Activities"],
   ]) {
     for (const name of p[key] || [])
-      data.achievements.push({ name, category, description: "" });
+      data.achievements.push({
+        name: name.split("|")[0].trim(),
+        category,
+        description: name.split("|")[1] || "",
+        confirmed: true,
+      });
   }
   data.achievements = data.achievements.filter((x) => x.name);
   document.title = document.title.split(" | ")[0] + " | " + p.name;
   navigation(data.profile, page);
   search(data);
   const titles = {
-    about: "About me",
-    education: "Education",
-    projects: "Projects",
-    achievements: "Achievements & certifications",
+    biodata: "Bio-Data",
+    skills: "Technical skills",
+    "projects-achievements": "Projects & Achievements",
     resume: "Professional resume",
     contact: "Contact",
   };
@@ -90,8 +98,14 @@ async function start() {
       `<div class="heading"><div class="eyebrow">${e(data.profile.name)}</div><h1>${titles[page]}<span>.</span></h1></div>`,
     );
   if (page === "index") home(data);
-  else if (page === "about") about(data);
-  else if (titles[page]) (await import("./" + page + ".js")).default(data);
+  else if (titles[page])
+    await (
+      await import(
+        "./" +
+          (page === "projects-achievements" ? "projects" : page) +
+          ".js?v=8"
+      )
+    ).default(data);
   animate();
 }
 start().catch(() => {

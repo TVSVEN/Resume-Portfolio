@@ -5,18 +5,22 @@ const owner = "TVSVEN",
 const useVault = false;
 const el = (id) => document.getElementById(id);
 const status = (message) => (el("status").textContent = message);
-import { digital } from "./digital.js";
+import { digital, academicLines, activityLines } from "./digital.js?v=8";
 const fields = {
   work: [
     "Experience · one per line (period | role | organisation | description)",
     "list",
   ],
-  activities: ["Activities · one per line (title | description)", "list"],
+  activities: [
+    "Additional activities · one per line (title | description)",
+    "list",
+  ],
   highlights: [
     "Résumé projects · one per line (title | description | technologies)",
     "list",
   ],
   name: ["Full name"],
+  introduction: ["Personal introduction", "textarea"],
   roles: ["Professional titles · one per line", "list"],
   intro: ["Career objective · profile introduction", "textarea"],
   objective: ["Additional career goals (optional)", "textarea"],
@@ -54,7 +58,9 @@ el("privacy").textContent = useVault
   : "Only checked details are saved. Unchecked values are discarded.";
 let token = "",
   publicFile,
-  privateFile;
+  privateFile,
+  academicFile,
+  eventFile;
 async function api(route, body) {
   const response = await fetch("https://api.github.com/" + route, {
     method: body ? "PUT" : "GET",
@@ -153,7 +159,7 @@ function display() {
 }
 function clear() {
   token = "";
-  publicFile = privateFile = null;
+  publicFile = privateFile = academicFile = eventFile = null;
   el("profile").reset();
   el("sample").close();
   el("sample").replaceChildren();
@@ -166,7 +172,7 @@ function clear() {
 addEventListener("pagehide", clear);
 el("cancel").onclick = () => {
   clear();
-  location.replace("about.html");
+  location.replace("biodata.html");
 };
 el("login").onsubmit = async (event) => {
   event.preventDefault();
@@ -180,7 +186,15 @@ el("login").onsubmit = async (event) => {
   try {
     if ((await api("user")).login !== owner)
       throw Error("Only the site owner can edit this profile.");
-    publicFile = await readFile(site, "data/profile.json");
+    [publicFile, academicFile, eventFile] = await Promise.all(
+      ["profile", "education", "achievements"].map((key) =>
+        readFile(site, "data/" + key + ".json"),
+      ),
+    );
+    publicFile.data.qualifications = academicLines(
+      publicFile.data,
+      academicFile.data,
+    );
     if (useVault) privateFile = await readFile(vault, "profile.json");
     display();
     status("");
@@ -228,7 +242,13 @@ el("profile").onsubmit = async (event) => {
     const sample = el("sample");
     sample.innerHTML =
       '<button class="close" aria-label="Close preview">×</button><p>Public preview · unsaved</p>' +
-      digital(data, true);
+      digital(
+        {
+          ...data,
+          activities: [...activityLines(eventFile.data), ...data.activities],
+        },
+        true,
+      );
     sample.querySelector("button").onclick = () => sample.close();
     const photo = el("photo").files[0];
     if (photo) {
@@ -248,6 +268,37 @@ el("profile").onsubmit = async (event) => {
     )
   )
     return;
+  const academic = structuredClone(academicFile.data);
+  if (data.qualifications !== publicFile.data.qualifications) {
+    const lines = (data.qualifications || "").split("\n");
+    if (lines.length !== academic.stages.length)
+      return status(
+        "Keep one row per academic stage. Use Edit Bio-Data for semester scores.",
+      );
+    for (const [i, line] of lines.entries()) {
+      const parts = line.split("|").map((x) => x.trim());
+      if (parts.length !== 4)
+        return status(
+          "Use four columns separated by | for each qualification.",
+        );
+      const [year, qualification, school, result] = parts;
+      Object.assign(academic.stages[i], { year, qualification });
+      if (i) Object.assign(academic.stages[i], { school, result });
+      else {
+        if (school !== publicFile.data.college) data.college = school;
+        const value = result.replace(/^CGPA\s*/i, "").replace(/\/10$/, "");
+        if (
+          value &&
+          (!Number.isFinite(Number(value)) ||
+            Number(value) < 0 ||
+            Number(value) > 10)
+        )
+          return status("CGPA must be between 0 and 10.");
+        academic.cgpa = value ? Number(value) : null;
+      }
+    }
+  }
+  delete data.qualifications;
   const pdf = el("document").files[0];
   if (
     pdf &&
@@ -309,10 +360,11 @@ el("profile").onsubmit = async (event) => {
       await writeFile(privateFile, hidden);
       privateSaved = true;
     }
+    await writeFile(academicFile, academic);
     await writeFile(publicFile, data);
     clear();
     status(
-      "Saved. Allow a few minutes for GitHub Pages to publish, then refresh About.",
+      "Saved. Allow a few minutes for GitHub Pages to publish, then refresh Bio-Data.",
     );
   } catch (error) {
     status(
@@ -333,4 +385,3 @@ function encodeFile(file) {
     reader.readAsDataURL(file);
   });
 }
-

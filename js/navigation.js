@@ -1,15 +1,13 @@
-import { e, url, save, copy } from "./data-loader.js?v=7.1";
+import { e, url, save, copy } from "./data-loader.js?v=8";
 export function navigation(p, page) {
-  const links = [
-    "Home",
-    "About",
-    "Education",
-    "Projects",
-    "Achievements",
-    "Resume",
-    "Contact",
-  ].map((title) => {
-    const file = title === "Home" ? "index" : title.toLowerCase();
+  const links = Object.entries({
+    index: "Home",
+    biodata: "Bio-Data",
+    skills: "Skills",
+    "projects-achievements": "Projects &amp; Achievements",
+    resume: "Resume",
+    contact: "Contact",
+  }).map(([file, title]) => {
     return `<a href="${file}.html" ${file === page ? 'aria-current="page"' : ""}>${title}</a>`;
   });
   $("header").html(
@@ -29,7 +27,7 @@ export function navigation(p, page) {
     theme();
   });
   $("footer").html(
-    `<div class="wrap row"><small>© ${new Date().getFullYear()} ${e(p.name)}</small>${links.slice(-2).join("")}${[
+    `<div class="wrap row"><small>© ${new Date().getFullYear()} ${e(p.name)}</small>${links.slice(1).join("")}${[
       "GitHub",
       "LinkedIn",
     ]

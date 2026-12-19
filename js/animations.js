@@ -2,10 +2,10 @@ export function animate() {
   $.fx.off = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Reveal lower home sections once as they enter the viewport.
   if (!$.fx.off && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
+    const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          $(entry.target).animate({opacity: 1}, 300);
+          $(entry.target).animate({ opacity: 1 }, 300);
           observer.unobserve(entry.target);
         }
       }

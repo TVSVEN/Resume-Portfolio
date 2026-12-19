@@ -23,17 +23,10 @@
   "linkedin": "https://www.linkedin.com/in/thejas-sudhakaran",
   "availability": null,
   "portrait": "assets/images/portrait.jpg",
-  "resumePDF": null,
-  "languages": [
-    "English",
-    "Tamil",
-    "Hindi"
-  ],
-  "hobbies": [
-    "Cricket"
-  ],
+  "resumePDF": "assets/documents/Thejas-Sudhakaran-Resume.pdf",
+  "languages": ["English", "Tamil", "Hindi"],
+  "hobbies": ["Cricket"],
   "strengths": [],
-  "qualifications": "2028 · Pursuing | Bachelor of Engineering · Computer Science and Engineering | CMR Institute of Technology, AECS Layout, Bengaluru | CGPA 8.26/10\n2024 | Grade 12 · Science | Shriram Global School, Bengaluru | 87%\n2022 | Grade 10 | Vibgyor High School, Bengaluru | 81%",
   "technical": [
     "Java",
     "Python",
@@ -64,13 +57,7 @@
     "Android",
     "SQLAlchemy"
   ],
-  "activities": [
-    "Smart India Hackathon 2026 | Developed Sat Query AI for natural-language analysis of satellite imagery. It detects buildings, vegetation, water bodies and changes over time.",
-    "Agent Forge · Agentic AI Hackathon | Built LoanDocVerify using Python, SQLite and JavaScript to validate loan documents and generate verification reports.",
-    "CSE-DSA Hackathon · CMRIT | Solved graph, shortest-path and scheduling problems in a six-hour challenge using Java and Python. Analysed complexity, tested edge cases and optimised algorithms.",
-    "Copado demonstrations | Explored Salesforce DevOps, AI-assisted CI/CD pipelines, automated testing, release automation and one-click deployments.",
-    "National Service Scheme · Student volunteer | Worked with other NSS volunteers on road safety and cleanliness campaigns on campus and in public spaces."
-  ],
+  "activities": [],
   "work": [],
   "certifications": [],
   "achievements": [],
@@ -78,5 +65,6 @@
     "JobConnect | Developed separate candidate and recruiter workflows for job postings, applications and tracking. Designed relational models for users, jobs and applications, with password hashing and session management. | Flask, Python, SQLAlchemy, MySQL, HTML, CSS, JavaScript",
     "FinSight | Built an expense tracker for wallets, budgets and recurring transactions. Added financial reports and CSV export, and stored expense records across browser sessions. | HTML, CSS, JavaScript, LocalStorage",
     "AI-Based Crop Disease Detection | Connected a React interface, backend, database and image analysis service through REST APIs to identify diseases in leaf images. Added JWT authentication and database-backed user management. | React, Spring Boot, MySQL, FastAPI, Python"
-  ]
+  ],
+  "introduction": "I’m studying Computer Science and Engineering at CMR Institute of Technology in Bengaluru."
 }

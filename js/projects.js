@@ -1,3 +1,4 @@
+import { showcase } from "./showcase.js?v=8";
 import {
   e,
   url,
@@ -5,14 +6,10 @@ import {
   facts,
   list,
   modal,
-  filterBar,
-  query,
-  matches,
-  refresh,
   read,
   save,
   notice,
-} from "./data-loader.js?v=7.1";
+} from "./data-loader.js?v=8";
 const fields = (x) => ({
   Domain: x.domain,
   Technologies: x.stack,
@@ -25,45 +22,19 @@ export function catalogue(items, home = false, selected = new Set()) {
     .map(
       (
         x,
-      ) => `<article class="work"><figure><img loading="lazy" src="${url(x.screenshots[0]) || url(x.image)}" alt="${e(x.name)} ${x.screenshots.length ? "screenshot" : "illustrated placeholder"}"><figcaption>${x.screenshots.length ? "Screenshot" : "Cover illustration"}</figcaption></figure><div><small>${e(x.domain)} ${x.featured ? " · ★ Featured" : ""}</small><h3>${e(x.name)}</h3><p>${e(x.solution)}</p>
-${home ? `<a class="text" href="projects.html?q=${encodeURIComponent(x.name)}">View project ↗</a>` : `<details><summary>Approach</summary><p>${e(x.problem)}</p>${list(x.features)}</details><div class="row"><button class="text" data-view="${e(x.name)}">Project details ↗</button><label><input type="checkbox" value="${e(x.name)}" ${selected.has(x.name) ? "checked" : ""}> Compare</label></div>`}</div></article>`,
+      ) => `<article class="work"><figure><img loading="lazy" src="${url(x.screenshots[0]) || url(x.image)}" alt="${e(x.name)} ${x.screenshots.length ? "screenshot" : "illustrated placeholder"}"><figcaption>${x.screenshots.length ? "Screenshot" : "Cover illustration"}</figcaption></figure><div><small>${e(x.domain)} ${x.featured ? " · ★ Featured" : ""}</small><h3>${e(x.name)}</h3><p>${e(x.solution)}</p>${x.stack.length ? `<div class="badges">${x.stack.map((t) => "<span>" + e(t) + "</span>").join("")}</div>` : ""}
+${home ? `<a class="text" href="projects-achievements.html?tab=Projects&amp;q=${encodeURIComponent(x.name)}">View project ↗</a>` : `<details><summary>Approach</summary><p>${e(x.problem)}</p>${list(x.features)}</details><div class="row"><button class="text" data-view="${e(x.name)}">Project details ↗</button><label><input type="checkbox" value="${e(x.name)}" ${selected.has(x.name) ? "checked" : ""}> Compare</label></div>`}</div></article>`,
     )
     .join("");
 }
-export default function ({ projects: p }) {
+export default function ({ projects: p, achievements }) {
   const chosen = new Set();
   const get = (name) => p.find((x) => x.name === name);
   let history = read("recent");
   history = Array.isArray(history) ? history.filter(get) : [];
-  $("main").append(
-    `<div class="row filters"><input type="search" placeholder="Search projects" aria-label="Search projects" value="${e(query)}">${filterBar(
-      p.map((x) => x.domain),
-      "domain",
-      "All domains",
-    )}${filterBar(
-      p.flatMap((x) => x.stack),
-      "stack",
-      "All technologies",
-    )}${filterBar(["A–Z", "Z–A"], "sort", "Featured first")}<button class="btn primary" id="compare">Compare (0)</button></div><div id="selection" class="row"></div><div id="results"></div><aside id="recent"></aside>`,
+  const render = showcase(p, achievements, (items) =>
+    catalogue(items, false, chosen),
   );
-  function render() {
-    const sort = $("#sort").val();
-    const items = p.filter(
-      (x) =>
-        (!$("#domain").val() || x.domain === $("#domain").val()) &&
-        (!$("#stack").val() || x.stack.includes($("#stack").val())) &&
-        matches(
-          [x.name, x.solution, x.stack, x.domain, x.features].join(" "),
-          $(".filters input").val(),
-        ),
-    );
-    items.sort((a, b) =>
-      sort
-        ? a.name.localeCompare(b.name) * (sort === "A–Z" ? 1 : -1)
-        : Number(b.featured) - Number(a.featured),
-    );
-    refresh(catalogue(items, false, chosen));
-  }
   function recent() {
     $("#recent").html(
       history.length
@@ -72,7 +43,7 @@ export default function ({ projects: p }) {
     );
     save("recent", history);
   }
-  $(".filters").on("input change", render);
+
   $("main")
     .on("click", "#clear", () => {
       history = [];
@@ -80,11 +51,12 @@ export default function ({ projects: p }) {
     })
     .on("click", "[data-view]", function () {
       const x = get(this.dataset.view);
+      if (!x) return;
       history = [x.name, ...history.filter((n) => n !== x.name)].slice(0, 3);
       recent();
       modal(
         x.name,
-        `<h3>Problem</h3><p>${e(x.problem)}</p><h3>Solution</h3><p>${e(x.solution)}</p>${facts(fields(x))}<div class="row">${["github", "demo"].map((k) => (url(x[k]) ? `<a href="${url(x[k])}">${k === "github" ? "GitHub" : "Live demo"} ↗</a>` : "")).join("")}</div><div class="gallery">${
+        `<h3>Problem</h3><p>${e(x.problem)}</p><h3>Solution</h3><p>${e(x.solution)}</p>${x.stack.length ? `<div class="badges">${x.stack.map((t) => "<span>" + e(t) + "</span>").join("")}</div>` : ""}${facts(fields(x))}<div class="row">${["github", "demo"].map((k) => (url(x[k]) ? `<a href="${url(x[k])}">${k === "github" ? "GitHub" : "Live demo"} ↗</a>` : "")).join("")}</div><div class="gallery">${
           x.screenshots
             .filter(url)
             .map(
@@ -133,6 +105,5 @@ export default function ({ projects: p }) {
         .join("")}</tbody></table>`,
     );
   });
-  render();
   recent();
 }

@@ -1,4 +1,4 @@
-import { e, url, facts } from "./data-loader.js?v=7.1";
+import { e, url, facts } from "./data-loader.js?v=8";
 export function actions(p) {
   return url(p.resumePDF)
     ? `<a class="btn primary" href="resume.html?view=pdf">View Resume ↗</a><a class="btn" href="${url(p.resumePDF)}" download="Thejas-Sudhakaran-Resume.pdf">Download Resume ↓</a>`
@@ -89,7 +89,7 @@ export function digital(p, preview = false) {
  <div class="cv-columns"><aside>
  ${timeline("Education", p.qualifications?.split("\n").filter(Boolean))}
  ${abilities(p.technical)}
- ${facts({ Course: p.course, College:p.college, University:p.university, Status:[p.semester,p.year].filter(Boolean), Location: p.city, "Date of birth": p.birth, Email: p.email, Phone: p.phone, Languages: p.languages, Hobbies: p.hobbies, Interests: p.interests, Strengths: p.strengths, Availability: p.availability })}
+ ${facts({ Course: p.course, College: p.college, University: p.university, Status: [p.semester, p.year].filter(Boolean), Location: p.city, "Date of birth": p.birth, Email: p.email, Phone: p.phone, Languages: p.languages, Hobbies: p.hobbies, Interests: p.interests, Strengths: p.strengths, Availability: p.availability })}
  </aside><div>
  ${p.objective ? `<section><h2>Career objective</h2><p>${e(p.objective)}</p></section>` : ""}
  ${timeline("Experience", p.work)}
@@ -100,3 +100,34 @@ export function digital(p, preview = false) {
  </div></div></article>`;
 }
 
+// Compose the public timeline from the same rows as Bio-Data.
+export function academicLines(profile, education) {
+  return education.stages
+    .map((stage, i) =>
+      [
+        stage.year,
+        stage.qualification,
+        i ? stage.school : profile.college,
+        i
+          ? stage.result
+          : education.cgpa == null
+            ? ""
+            : "CGPA " + education.cgpa + "/10",
+      ].join(" | "),
+    )
+    .join("\n");
+}
+export function activityLines(items) {
+  return items
+    .filter(
+      (x) =>
+        x.confirmed &&
+        [
+          "Hackathons",
+          "Volunteering",
+          "Activities",
+          "Extracurricular activities",
+        ].includes(x.category),
+    )
+    .map((x) => x.name + " | " + (x.description || ""));
+}

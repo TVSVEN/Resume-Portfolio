@@ -6,5 +6,229 @@
     "icon": "JV",
     "level": null,
     "featured": true
+  },
+  {
+    "name": "Python",
+    "category": "Programming Languages",
+    "description": "Scripting, data analysis and APIs",
+    "icon": "PY",
+    "level": null,
+    "featured": true
+  },
+  {
+    "name": "C",
+    "category": "Programming Languages",
+    "description": "Memory management and systems programming",
+    "icon": "C",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "JavaScript",
+    "category": "Programming Languages",
+    "description": "Browser logic and asynchronous events",
+    "icon": "JS",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "HTML5",
+    "category": "Frontend Development",
+    "description": "Semantic structure for web pages",
+    "icon": "H5",
+    "level": null,
+    "featured": true
+  },
+  {
+    "name": "CSS3",
+    "category": "Frontend Development",
+    "description": "Responsive layouts, typography and motion",
+    "icon": "C3",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "JavaScript",
+    "category": "Frontend Development",
+    "description": "DOM updates and browser interactions",
+    "icon": "JS",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "jQuery",
+    "category": "Frontend Development",
+    "description": "DOM traversal, events and transitions",
+    "icon": "JQ",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "React",
+    "category": "Frontend Development",
+    "description": "Component-based user interfaces",
+    "icon": "RE",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Spring Boot",
+    "category": "Backend Development",
+    "description": "Java web services and dependency injection",
+    "icon": "SB",
+    "level": null,
+    "featured": true
+  },
+  {
+    "name": "Flask",
+    "category": "Backend Development",
+    "description": "Lightweight Python web applications",
+    "icon": "FL",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "FastAPI",
+    "category": "Backend Development",
+    "description": "Python APIs with typed request models",
+    "icon": "FA",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "MySQL",
+    "category": "Databases",
+    "description": "Relational queries and schema design",
+    "icon": "SQL",
+    "level": null,
+    "featured": true
+  },
+  {
+    "name": "SQLite",
+    "category": "Databases",
+    "description": "Embedded relational storage",
+    "icon": "SQ",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Data Structures and Algorithms",
+    "category": "Computer Science Fundamentals",
+    "description": "Organising data and analysing algorithm costs",
+    "icon": "DS",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Object-Oriented Programming",
+    "category": "Computer Science Fundamentals",
+    "description": "Encapsulation, inheritance and polymorphism",
+    "icon": "OO",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Operating Systems",
+    "category": "Computer Science Fundamentals",
+    "description": "Processes, scheduling and memory",
+    "icon": "OS",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Computer Networks",
+    "category": "Computer Science Fundamentals",
+    "description": "Protocols, routing and communication",
+    "icon": "CN",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Database Management Systems",
+    "category": "Computer Science Fundamentals",
+    "description": "Transactions, indexing and normalisation",
+    "icon": "DB",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Git",
+    "category": "Tools and Technologies",
+    "description": "Distributed version control",
+    "icon": "GT",
+    "level": null,
+    "featured": true
+  },
+  {
+    "name": "GitHub",
+    "category": "Tools and Technologies",
+    "description": "Repository hosting and code review",
+    "icon": "GH",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Visual Studio Code",
+    "category": "Tools and Technologies",
+    "description": "Code editing and debugging",
+    "icon": "VS",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Linux",
+    "category": "Tools and Technologies",
+    "description": "Shell commands and file management",
+    "icon": "LX",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "JSON",
+    "category": "Tools and Technologies",
+    "description": "Structured data exchange",
+    "icon": "{}",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "MySQL Workbench",
+    "category": "Tools and Technologies",
+    "description": "Visual modelling and SQL development",
+    "icon": "MY",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Windows",
+    "category": "Tools and Technologies",
+    "description": "Desktop development environment",
+    "icon": "WI",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Ubuntu",
+    "category": "Tools and Technologies",
+    "description": "Linux development environment",
+    "icon": "UB",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "Android",
+    "category": "Tools and Technologies",
+    "description": "Mobile operating system",
+    "icon": "AN",
+    "level": null,
+    "featured": false
+  },
+  {
+    "name": "SQLAlchemy",
+    "category": "Databases",
+    "description": "Python object-relational mapping",
+    "icon": "SQ",
+    "level": null,
+    "featured": false
   }
 ]

@@ -5,23 +5,42 @@
     "description": "Coursework in Java data structures and algorithms. Certificate completion is unconfirmed.",
     "date": null,
     "certificate": null,
-    "confirmed": false
+    "confirmed": false,
+    "issuer": "NPTEL",
+    "subject": "Data structures and algorithms · Java"
+  },
+  {
+    "name": "Smart India Hackathon 2026",
+    "category": "Hackathons",
+    "description": "Developed Sat Query AI for natural-language analysis of satellite imagery. It detects buildings, vegetation, water bodies and changes over time.",
+    "confirmed": true,
+    "featured": true,
+    "date": "2026",
+    "projectName": "Sat Query AI",
+    "subject": "Computer vision and satellite imagery"
   },
   {
     "category": "Hackathons",
     "name": "Agent Forge",
-    "description": "Agentic AI hackathon.",
+    "description": "Built LoanDocVerify using Python, SQLite and JavaScript to validate loan documents and generate verification reports.",
     "date": null,
     "certificate": null,
-    "confirmed": false
+    "confirmed": true,
+    "featured": false,
+    "project": "LoanDocVerify",
+    "subject": "Agentic AI",
+    "technologies": ["Python", "SQLite", "JavaScript"]
   },
   {
     "category": "Hackathons",
     "name": "CSE Data Structures and Algorithms Hackathon",
-    "description": "Hackathon focused on algorithmic problem solving.",
+    "description": "Solved graph, shortest-path and scheduling problems in a six-hour challenge using Java and Python. Analysed complexity, tested edge cases and optimised algorithms.",
     "date": null,
     "certificate": null,
-    "confirmed": false
+    "confirmed": true,
+    "featured": false,
+    "organiser": "CMR Institute of Technology",
+    "technologies": ["Java", "Python"]
   },
   {
     "category": "Academic achievements",
@@ -37,7 +56,8 @@
     "description": "Silver Award track. Award status is unconfirmed.",
     "date": null,
     "certificate": null,
-    "confirmed": false
+    "confirmed": false,
+    "issuer": "International Award for Young People"
   },
   {
     "category": "Extracurricular activities",
@@ -50,9 +70,18 @@
   {
     "category": "Volunteering",
     "name": "National Service Scheme",
-    "description": "NSS volunteering activities.",
+    "description": "Worked with other NSS volunteers on road safety and cleanliness campaigns on campus and in public spaces.",
     "date": null,
     "certificate": null,
-    "confirmed": false
+    "confirmed": true,
+    "featured": false
+  },
+  {
+    "name": "Copado demonstrations",
+    "category": "Activities",
+    "description": "Explored Salesforce DevOps, AI-assisted CI/CD pipelines, automated testing, release automation and one-click deployments.",
+    "confirmed": true,
+    "featured": false,
+    "subject": "Salesforce DevOps"
   }
 ]

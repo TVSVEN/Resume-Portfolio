@@ -1,6 +1,6 @@
 export async function load() {
   const entries = await Promise.all(
-    ["profile", "education", "projects", "achievements"].map(
+    ["profile", "education", "skills", "projects", "achievements"].map(
       async (key) => {
         const path = "data/" + key + ".json";
         async function read(url) {
@@ -15,8 +15,7 @@ export async function load() {
       },
     ),
   );
-  // Older cached entry points still expect this array after the Skills page was retired.
-  return { skills: [], ...Object.fromEntries(entries) };
+  return Object.fromEntries(entries);
 }
 // Escape all data before interpolation. Reject executable URLs.
 export function e(value) {

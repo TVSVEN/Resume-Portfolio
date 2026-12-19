@@ -4,19 +4,28 @@
       "title": "Engineering",
       "school": null,
       "coursework": ["Data Structures and Algorithms in Java (NPTEL)"],
-      "achievements": []
+      "achievements": [],
+      "year": "2028 · Pursuing",
+      "qualification": "Bachelor of Engineering · Computer Science and Engineering",
+      "result": null
     },
     {
       "title": "Pre-university",
       "school": "Shriram Global School, Bengaluru",
       "coursework": [],
-      "achievements": []
+      "achievements": [],
+      "year": "2024",
+      "qualification": "Grade 12 · Science",
+      "result": "87%"
     },
     {
       "title": "School",
       "school": "Vibgyor High School, Bengaluru",
       "coursework": [],
-      "achievements": []
+      "achievements": [],
+      "year": "2022",
+      "qualification": "Grade 10",
+      "result": "81%"
     }
   ],
   "cgpa": 8.26,
