@@ -1,6 +1,7 @@
 import { e, modal, notice } from "./data-loader.js?v=8";
 const fields = {
   name: "Full name",
+  email: "Email address",
   introduction: "Personal introduction",
   roles: "Professional titles",
   semester: "Current semester",
@@ -8,15 +9,12 @@ const fields = {
   languages: "Languages",
   strengths: "Strengths",
   hobbies: "Hobbies",
-  intro: "Career objective",
-  objective: "Career goals",
   interests: "Professional interests",
   availability: "Internship availability",
   course: "Degree specialisation",
   college: "College",
   university: "University",
   city: "Location",
-  email: "Professional email",
   phone: "Public phone",
   github: "GitHub",
   linkedin: "LinkedIn",
@@ -38,7 +36,7 @@ export function editBio(current, apply) {
        ? "url"
        : key === "email"
          ? "email"
-         : ["intro", "objective", "introduction"].includes(key)
+         : key === "introduction"
            ? "textarea"
            : "text";
      return field(
@@ -46,7 +44,7 @@ export function editBio(current, apply) {
        key,
        array ? p[key].join(", ") : p[key],
        type,
-       ["name", "roles", "intro", "college", "course", "university"].includes(
+       ["name", "roles", "college", "course", "university"].includes(
          key,
        )
          ? "required"
@@ -93,9 +91,9 @@ export function editBio(current, apply) {
       education = data.education;
     for (const k in fields)
       profile[k] = Array.isArray(p[k]) ? list(k) : value(k) || null;
-    if (!profile.name || !profile.roles.length || !profile.intro)
+    if (!profile.name || !profile.roles.length)
       return $("#draft-status").text(
-        "Enter a name, professional title and objective.",
+        "Enter a name and professional title.",
       );
     education.cgpa = number("cgpa");
     education.terms.forEach((t, i) => {

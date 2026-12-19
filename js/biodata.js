@@ -1,10 +1,9 @@
 import { e, url, facts, read } from "./data-loader.js?v=8";
 import { contacts, bindCopy } from "./links.js?v=8";
 import education from "./education.js?v=8";
-import { editBio } from "./draft.js?v=8";
+import { editBio } from "./draft.js?v=9";
 const sections = {
   personal: "Personal Profile",
-  career: "Career Objective",
   education: "Educational Qualifications",
   contact: "Contact Information",
 };
@@ -24,13 +23,18 @@ export default function biodata({ profile, education: academic }) {
     $("#bio")
       .html(`${mode ? `<div class="draft-note">${mode} · Visible only in this browser</div>` : ""}
  <section id="personal"><div class="bio-head"><img src="${url(p.portrait)}" alt="${e(p.name)}"><div><div class="eyebrow">Personal profile</div><h1>${e(p.name)}<span>.</span></h1><strong>${e(p.roles[0])}</strong><p>${e(p.introduction)}</p></div></div>
- ${facts({ "Academic status": [p.semester, p.year].filter(Boolean), Location: p.city, "Date of birth": p.birth, Languages: p.languages, Strengths: p.strengths, Hobbies: p.hobbies })}</section>
- <section id="career"><h2>Career Objective</h2><p>${e(p.intro)}</p>
- ${facts({ "Career goals": p.objective, "Career interests": p.interests, Internships: p.availability })}</section>
+ ${facts({ "Academic status": [p.semester, p.year].filter(Boolean), Location: p.city, "Date of birth": p.birth, Languages: p.languages, Strengths: p.strengths, Hobbies: p.hobbies, "Professional interests":p.interests, Internships:p.availability })}</section>
  <section id="education"><h2>Educational Qualifications</h2></section>
  <section id="contact"><h2>Contact Information</h2>${contacts(p)}<a class="btn primary" href="contact.html">Contact Me →</a></section>`);
     education(data);
     bindCopy(p);
+    if (!p.email) {
+      $("#contact .channels").prepend('<button type="button" class="btn" id="addEmail">Add email address</button>');
+      $("#addEmail").on("click", () => {
+        $("#editBio").trigger("click");
+        $("#draft input[name=email]").trigger("focus");
+      });
+    }
     active();
   }
   const offset = () => $("header").outerHeight() + 24;
