@@ -65,9 +65,17 @@
   "certifications": [],
   "achievements": [],
   "highlights": [
-    "JobConnect | Developed separate candidate and recruiter workflows for job postings, applications and tracking. Designed relational models for users, jobs and applications, with password hashing and session management. | Flask, Python, SQLAlchemy, MySQL, HTML, CSS, JavaScript",
-    "FinSight | Built an expense tracker for wallets, budgets and recurring transactions. Added financial reports and CSV export, and stored expense records across browser sessions. | HTML, CSS, JavaScript, LocalStorage",
-    "AI-Based Crop Disease Detection | Connected a React interface, backend, database and image analysis service through REST APIs to identify diseases in leaf images. Added JWT authentication and database-backed user management. | React, Spring Boot, MySQL, FastAPI, Python"
+    "JobConnect · Online Employee Recruitment System | Built separate workflows for recruiters to post jobs and candidates to apply and track applications. Designed relational models for users, jobs and applications. Secured accounts with authentication, password hashing and session management. | Flask, Python, SQLAlchemy, MySQL, HTML, CSS, JavaScript",
+    "FinSight · Smart Expense Tracking System | Built a responsive app to manage expenses, wallets, budgets and recurring transactions. Added financial reports and CSV export to help users analyse spending. Stored records in the browser across sessions. | HTML, CSS, JavaScript, Local Storage",
+    "AI-Based Crop Disease Detection System | Built a full-stack application that analyses plant-leaf images to identify crop diseases. Connected the frontend, backend, database and AI service through REST APIs. Implemented JWT authentication and database-backed user management. | React, Spring Boot, MySQL, FastAPI, Python",
+    "FitSpark · Smart Fitness and Wellness Platform | Built a web and mobile app that tailors workouts to fitness goals, physical assessments and experience. Created dashboards for workout progress, calories, streaks, nutrition and hydration. Integrated YouTube exercise tutorials and gym discovery across Bengaluru using OpenStreetMap and the Overpass API. | React.js, TypeScript, Node.js, PostgreSQL (Neon), Vite, Capacitor, Recharts, OpenStreetMap API, Overpass API, Render"
   ],
-  "introduction": "I’m studying Computer Science and Engineering at CMR Institute of Technology in Bengaluru."
+  "introduction": "I’m studying Computer Science and Engineering at CMR Institute of Technology in Bengaluru.",
+  "resumeSkills": [
+    "Programming languages | C, Java, Python",
+    "Software tools | VS Code, GitHub, MySQL Workbench",
+    "Operating systems | Windows, Ubuntu/Linux, Android",
+    "Database | MySQL",
+    "Web technologies | HTML, CSS"
+  ]
 }

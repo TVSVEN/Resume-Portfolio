@@ -1,4 +1,4 @@
-import { digital, academicLines, activityLines } from "./digital.js?v=11";
+import { digital, academicLines, activityLines } from "./digital.js?v=14";
 import { viewer } from "./viewer.js?v=8";
 export default function ({ profile, achievements, education }) {
   if (

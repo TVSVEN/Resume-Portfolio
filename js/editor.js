@@ -5,7 +5,7 @@ const owner = "TVSVEN",
 const useVault = false;
 const el = (id) => document.getElementById(id);
 const status = (message) => (el("status").textContent = message);
-import { digital, academicLines, activityLines } from "./digital.js?v=11";
+import { digital, academicLines, activityLines } from "./digital.js?v=14";
 const fields = {
   work: [
     "Experience · one per line (period | role | organisation | description)",
@@ -34,7 +34,11 @@ const fields = {
     "Education · one per line (year | qualification | institution | result)",
     "textarea",
   ],
-  technical: ["Technical skills · one per line", "list"],
+  technical: ["Portfolio skills · one per line", "list"],
+  resumeSkills: [
+    "Résumé skills · one group per line (category | comma-separated skills)",
+    "list",
+  ],
   certifications: ["Additional certifications · one per line", "list"],
   achievements: ["Additional achievements · one per line", "list"],
   languages: ["Languages known · one per line", "list"],

@@ -104,7 +104,7 @@ async function start() {
       await import(
         "./" +
           (page === "projects-achievements" ? "projects" : page) +
-          ".js?v=13"
+          ".js?v=14"
       )
     ).default(data);
   animate();

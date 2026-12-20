@@ -22,46 +22,14 @@ function timeline(title, entries) {
     })
     .join("")}</ol></section>`;
 }
-function abilities(items) {
-  if (!items?.length) return "";
-  const groups = {
-    Programming: ["C", "Python", "Java", "JavaScript"],
-    "Web & frameworks": [
-      "HTML5",
-      "CSS3",
-      "React",
-      "jQuery",
-      "Spring Boot",
-      "Flask",
-      "FastAPI",
-      "SQLAlchemy",
-    ],
-    "Data & tools": [
-      "MySQL",
-      "SQLite",
-      "Git",
-      "GitHub",
-      "Visual Studio Code",
-      "MySQL Workbench",
-      "JSON",
-    ],
-    "Operating systems": ["Windows", "Ubuntu", "Linux", "Android"],
-    "Computer science": [
-      "Data Structures and Algorithms",
-      "Object-Oriented Programming",
-      "Computer Networks",
-      "Database Management Systems",
-      "Operating Systems",
-    ],
-  };
-  const grouped = Object.values(groups).flat();
-  groups.Other = items.filter((x) => !grouped.includes(x));
-  return `<section>${heading("Technical skills", "M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21")}${Object.entries(
-    groups,
-  )
-    .map(([label, all]) => {
-      const selected = all.filter((x) => items.includes(x));
-      return selected.length ? `<h3>${label}</h3>${tags(selected)}` : "";
+function abilities(groups) {
+  if (!groups?.length) return "";
+  return `<section>${heading("Technical skills", "M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21")}${groups
+    .map((line) => {
+      const [name, items] = line.split("|").map((value) => value.trim());
+      return items
+        ? `<h3>${e(name)}</h3>${tags(items.split(",").map((item) => item.trim()))}`
+        : tags([name]);
     })
     .join("")}</section>`;
 }
@@ -75,6 +43,9 @@ function entries(title, lines, projects = false) {
     .join("")}</section>`;
 }
 export function digital(p, preview = false) {
+  const emails = [
+    ...new Set([p.collegeEmail, p.personalEmail].filter(Boolean)),
+  ];
   const contact = ["GitHub", "LinkedIn"]
     .map((x) =>
       url(p[x.toLowerCase()])
@@ -85,15 +56,16 @@ export function digital(p, preview = false) {
   return `<article class="digital"><div class="cv-head">
  <img src="${url(p.portrait)}" alt="${e(p.name)}">
  <div><div class="eyebrow">${e(p.roles[0])}</div><h1>${e(p.name)}</h1><p>${e(p.intro)}</p>
+ <div class="row cv-emails">${emails.map((address) => `<a href="mailto:${e(address)}">${e(address)}</a>`).join("")}</div>
  <div class="row">${contact}${preview ? "" : actions(p)}${preview ? "" : '<button class="btn print-digital">Print / Save PDF</button>'}</div></div></div>
  <div class="cv-columns"><aside>
  ${timeline("Education", p.qualifications?.split("\n").filter(Boolean))}
- ${abilities(p.technical)}
- ${facts({ Course: p.course, College: p.college, University: p.university, Status: [p.semester, p.year].filter(Boolean), Location: p.city, "Date of birth": p.birth, Email: p.email, Phone: p.phone, Languages: p.languages, Hobbies: p.hobbies, Interests: p.interests, Strengths: p.strengths, Availability: p.availability })}
+ ${abilities(p.resumeSkills ?? p.technical)}
+ ${facts({ University: p.university, Status: [p.semester, p.year].filter(Boolean), Languages: p.languages, Hobbies: p.hobbies, Interests: p.interests, Strengths: p.strengths, Availability: p.availability })}
  </aside><div>
  ${p.objective ? `<section><h2>Career objective</h2><p>${e(p.objective)}</p></section>` : ""}
  ${timeline("Experience", p.work)}
- ${entries("Selected projects", p.highlights, true)}
+ ${entries("Projects", p.highlights, true)}
  ${entries("Certifications", p.certifications)}
  ${entries("Achievements & awards", p.achievements)}
  ${entries("Hackathons & activities", p.activities)}
@@ -129,5 +101,10 @@ export function activityLines(items) {
           "Extracurricular activities",
         ].includes(x.category),
     )
-    .map((x) => x.name + " | " + (x.description || ""));
+    .map(
+      (x) =>
+        (x.resumeTitle || x.name) +
+        " | " +
+        (x.resumeDescription || x.description || ""),
+    );
 }

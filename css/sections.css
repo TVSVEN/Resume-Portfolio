@@ -364,3 +364,20 @@ header nav a {
 .bio-address {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .bio-address a {color:var(--sage);overflow-wrap:anywhere}
 .bio-address a:hover {text-decoration:underline}
+.cv-head .cv-emails {
+  margin-bottom: 14px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.cv-emails a { color: var(--sage); }
+.cv-emails a:hover { text-decoration: underline; }
+@media print {
+  .digital .cv-head .cv-emails {margin: 4pt 0;}
+  .cv-emails a {margin-right: 12pt;}
+  .digital .cv-head {opacity:1!important}
+  .digital .case, .digital .activity {margin: 7pt 0;}
+  .digital .activity p, .digital .case p {line-height:1.33;margin-bottom:4pt;}
+  .digital .badges {gap:3pt;}
+  .digital .cv-columns > div > section {break-inside:auto;}
+}
+@media print { .digital .cv-head .cv-emails a::after { content: none; } }
