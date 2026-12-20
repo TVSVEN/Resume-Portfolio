@@ -8,7 +8,7 @@ export function navigation(p, page) {
   };
   const link = (file) => {
     const title = pages[file];
-    return `<a href="${file}.html${file === "biodata" ? "?v=12" : ""}" ${file === page ? 'aria-current="page"' : ""}>${title}</a>`;
+    return `<a href="${file}.html${file === "biodata" ? "?v=13" : ""}" ${file === page ? 'aria-current="page"' : ""}>${title}</a>`;
   };
   const primary = ["index", "biodata", "projects-achievements", "resume"];
   $("header").html(

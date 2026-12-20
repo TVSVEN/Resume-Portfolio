@@ -130,12 +130,15 @@ header nav a {
   font-size: 14px;
 }
 .overall {
-  color: var(--sage);
-  font: 600 16px/1.5 Inter, sans-serif;
-}
-.highlights .overall {
   display: block;
-  margin-top: 8px;
+  color: var(--navy);
+  font: 800 clamp(28px, 2.2vw, 36px)/1.2 Inter, sans-serif;
+  letter-spacing: -0.025em;
+  border-left: 4px solid var(--gold);
+  padding-left: 12px;
+}
+.intro .overall, .bio-head .overall {
+  margin-top: 16px;
 }
 .academics .expand {
   font-size: 16px;

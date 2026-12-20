@@ -1,6 +1,7 @@
+import { cgpaLabel } from "./education.js?v=13";
 import { load, e, url, facts, copy } from "./data-loader.js?v=8";
-import { navigation } from "./navigation.js?v=12";
-import { search } from "./search.js?v=12";
+import { navigation } from "./navigation.js?v=13";
+import { search } from "./search.js?v=13";
 import { animate } from "./animations.js?v=8";
 
 import { catalogue } from "./projects.js?v=8";
@@ -14,10 +15,11 @@ function home({ profile: p, projects, achievements, education }) {
 <div class="eyebrow">Personal portfolio</div>
 <h1>${e(first)}<br>${e(last.join(" "))}</h1>
 <div class="role">${e(p.roles[0])}</div>
+${cgpaLabel(education)}
 <p>${e(p.homeIntro || p.introduction)}</p>
-<div class="row"><a class="btn primary" href="resume.html">View Resume →</a><a class="btn" href="biodata.html?v=12">About Me</a><a class="btn" href="projects-achievements.html?tab=Projects">Explore Projects <b>↗</b></a><a class="text" href="contact.html">Contact Me →</a></div></div>
+<div class="row"><a class="btn primary" href="resume.html">View Resume →</a><a class="btn" href="biodata.html?v=13">About Me</a><a class="btn" href="projects-achievements.html?tab=Projects">Explore Projects <b>↗</b></a><a class="text" href="contact.html">Contact Me →</a></div></div>
 <figure class="art"><div class="frame"><img src="${url(p.portrait) || "assets/images/landscape.svg"}" alt="${p.portrait ? e(p.name) : "Illustrated evergreen mountains and lake beneath a golden sun"}"></div><i aria-hidden="true">✦</i><figcaption>${e(p.year)} &nbsp; / &nbsp; ${e(p.semester)}</figcaption></figure></section>
-<div class="highlights band"><a href="biodata.html?v=12#education"><small>Education ↗</small>${e(p.course)}${education.cgpa != null ? `<strong class="overall">Overall CGPA · ${e(education.cgpa)}</strong>` : ""}</a>${achievements
+<div class="highlights band"><a href="biodata.html?v=13#education"><small>Education ↗</small>${e(p.course)}</a>${achievements
     .filter((x) => x.featured || x.category === "Certifications")
     .slice(0, 2)
     .map(
@@ -102,7 +104,7 @@ async function start() {
       await import(
         "./" +
           (page === "projects-achievements" ? "projects" : page) +
-          ".js?v=12"
+          ".js?v=13"
       )
     ).default(data);
   animate();
