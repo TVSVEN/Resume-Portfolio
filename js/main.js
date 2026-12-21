@@ -1,10 +1,10 @@
 import { cgpaLabel } from "./education.js?v=13";
 import { load, e, url, facts, copy } from "./data-loader.js?v=8";
-import { navigation } from "./navigation.js?v=13";
-import { search } from "./search.js?v=13";
+import { navigation } from "./navigation.js?v=15";
+import { search } from "./search.js?v=15";
 import { animate } from "./animations.js?v=8";
 
-import { catalogue } from "./projects.js?v=8";
+import { catalogue } from "./projects.js?v=15";
 
 function home({ profile: p, projects, achievements, education }) {
   const selected = projects.filter((x) => x.featured);
@@ -83,14 +83,14 @@ async function start() {
         confirmed: true,
       });
   }
-  data.achievements = data.achievements.filter((x) => x.name);
+  data.achievements = data.achievements.filter((x) => x.name && (page === "resume" || x.category !== "Awards"));
   document.title = document.title.split(" | ")[0] + " | " + p.name;
   navigation(data.profile, page);
   search(data);
   const titles = {
     biodata: "Bio-Data",
     skills: "Technical skills",
-    "projects-achievements": "Projects & Achievements",
+    "projects-achievements": "Projects & Activities",
     resume: "Professional resume",
     contact: "Contact",
   };
@@ -104,7 +104,7 @@ async function start() {
       await import(
         "./" +
           (page === "projects-achievements" ? "projects" : page) +
-          ".js?v=14"
+          ".js?v=15"
       )
     ).default(data);
   animate();

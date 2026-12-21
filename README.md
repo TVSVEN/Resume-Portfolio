@@ -9,7 +9,7 @@
 | [Home](index.html) | Portrait, career objective, education and selected work |
 | [Bio-Data](biodata.html) | Personal profile, goals, academic timeline, grades, professional links and browser drafts |
 | [Skills](skills.html) | Search and category filtering |
-| [Projects & Achievements](projects-achievements.html) | Project comparison, event timeline and six category tabs |
+| [Projects & Activities](projects-achievements.html) | Project comparison, event timeline and five category tabs |
 | [Resume](resume.html) | Digital résumé, print view and public PDF |
 | [Contact](contact.html) | Enquiry composer with validation and copy or mailto actions |
 

@@ -54,15 +54,6 @@
     "confirmed": false
   },
   {
-    "category": "Awards",
-    "name": "International Award for Young People",
-    "description": "Silver Award track. Award status is unconfirmed.",
-    "date": null,
-    "certificate": null,
-    "confirmed": false,
-    "issuer": "International Award for Young People"
-  },
-  {
     "category": "Extracurricular activities",
     "name": null,
     "description": null,

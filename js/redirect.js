@@ -4,7 +4,7 @@ if (query) {
   if (link.hash === "#achievements") {
     link.searchParams.set(
       "tab",
-      ["Certifications", "Hackathons", "Awards"].includes(query)
+      ["Certifications", "Hackathons"].includes(query)
         ? query
         : "Activities",
     );

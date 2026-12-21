@@ -24,7 +24,7 @@ Six independent HTML documents share CSS and JavaScript modules. Each document i
 | Bio-Data | js/biodata.js, js/education.js, js/links.js | Scroll to subsections, highlight the active one, expand the academic timeline, show results and professional contacts |
 | Local editing | js/draft.js | Preview, save a browser-only draft, reset and download JSON via Blob. No automatic publication occurs. |
 | Skills | js/skills.js | Filter and reduce skill records into named groups |
-| Projects & Achievements | js/showcase.js, js/groups.js, js/projects.js | Search across separate JSON sources, filter by category and year, sort projects, open native dialogs and compare a Set of up to three selections |
+| Projects & Activities | js/showcase.js, js/groups.js, js/projects.js | Search across separate JSON sources, filter by category and year, sort projects, open native dialogs and compare a Set of up to three selections |
 | Resume | js/resume.js, js/digital.js, js/viewer.js | Combine confirmed activities and academic records, render the public PDF using PDF.js, zoom, print or download |
 | Contact | js/contact.js, js/links.js | Validate five fields, count characters, copy the enquiry or open a mail client when an email is configured |
 | jQuery | js/animations.js, js/biodata.js, js/data-loader.js | Event delegation, slideToggle, fadeIn, fadeOut, animated scrolling and result transitions |

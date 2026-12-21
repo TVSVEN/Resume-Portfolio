@@ -1,4 +1,4 @@
-import { group } from "./groups.js?v=8";
+import { group } from "./groups.js?v=15";
 import { modal, e, matches } from "./data-loader.js?v=8";
 export function search({ projects, skills, education, achievements, profile }) {
   const records = [];
@@ -40,7 +40,7 @@ export function search({ projects, skills, education, achievements, profile }) {
   achievements
     .filter((x) => x.name)
     .forEach((x) =>
-      add("achievements", x.name, x.name, [
+      add("activities", x.name, x.name, [
         x.category,
         x.description,
         x.technologies,

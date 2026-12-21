@@ -4,7 +4,7 @@ import {
   group,
   yearOf,
   previewCertificates,
-} from "./groups.js?v=8";
+} from "./groups.js?v=15";
 import { e, filterBar, query, matches, refresh } from "./data-loader.js?v=8";
 export function showcase(projects, events, draw) {
   const params = new URLSearchParams(location.search);
@@ -13,7 +13,7 @@ export function showcase(projects, events, draw) {
   $("main")
     .append(`<p class="lead">Explore software I’ve built, hackathons I’ve taken part in and my work beyond the classroom.</p>
  <div class="tabs" role="group" aria-label="Portfolio categories">${categories.map((c) => `<button data-tab="${c}">${c}</button>`).join("")}</div>
- <div class="row filters"><input type="search" placeholder="Search projects and achievements" aria-label="Search projects and achievements" value="${e(query)}">
+ <div class="row filters"><input type="search" placeholder="Search projects and activities" aria-label="Search projects and activities" value="${e(query)}">
  ${filterBar(
    projects.map((x) => x.domain),
    "domain",

@@ -3,7 +3,7 @@ export function navigation(p, page) {
   const pages = {
     index: "Home",
     biodata: "Bio-Data",
-    "projects-achievements": "Projects &amp; Achievements",
+    "projects-achievements": "Projects &amp; Activities",
     resume: "Resume",
   };
   const link = (file) => {

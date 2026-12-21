@@ -261,15 +261,10 @@ header nav a {
   grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
 }
 .Certifications article,
-.Awards article,
 .Activities article {
   padding: 24px;
   background: var(--white);
   border-top: 2px solid var(--sage);
-}
-.Awards article {
-  border: 1px solid var(--gold);
-  padding: 32px;
 }
 @media (max-width: 1100px) {
   .directory {

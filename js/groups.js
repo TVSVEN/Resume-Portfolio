@@ -4,7 +4,6 @@ export const categories = [
   "Projects",
   "Certifications",
   "Hackathons",
-  "Awards",
   "Activities",
 ];
 export function group(x) {
@@ -29,7 +28,7 @@ export function eventGroups(records, all) {
             "Learning outcomes": x.learning,
             Result: x.confirmed ? x.result : null,
           };
-          return `<article><small>${[x.featured ? "★ Featured" : "", x.date, x.category === "Volunteering" ? "Volunteering" : "", x.confirmed === false ? (category === "Awards" ? "Award unconfirmed" : "Coursework") : ""].filter(Boolean).map(e).join(" · ")}</small><h3>${e(x.name)}</h3><p>${e(x.description)}</p>
+          return `<article><small>${[x.featured ? "★ Featured" : "", x.date, x.category === "Volunteering" ? "Volunteering" : "", x.confirmed === false ? "Coursework" : ""].filter(Boolean).map(e).join(" · ")}</small><h3>${e(x.name)}</h3><p>${e(x.description)}</p>
  ${Object.values(info).some(Boolean) ? `<details><summary>Details</summary>${facts(info)}</details>` : ""}
  <div class="row">${x.project ? `<button class="text" data-view="${e(x.project)}">View ${e(x.project)} ↗</button>` : ""}${url(x.credential) ? `<a href="${url(x.credential)}">Credential ↗</a>` : ""}${url(x.certificate) ? `<button class="btn" data-cert="${e(x.certificate)}">Preview certificate</button>` : ""}</div></article>`;
         })
