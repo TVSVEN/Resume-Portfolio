@@ -1,6 +1,9 @@
 const link = new URL(document.querySelector("#destination").href);
 const query = new URLSearchParams(location.search).get("q");
-if (query) {
+if (document.querySelector("#destination").hasAttribute("data-preserve")) {
+  link.search = location.search;
+  link.hash = location.hash;
+} else if (query) {
   if (link.hash === "#achievements") {
     link.searchParams.set(
       "tab",

@@ -11,13 +11,13 @@ Present an academic profile, technical work and professional contact options in 
 
 ## Architecture
 
-Six independent HTML documents share CSS and JavaScript modules. Each document identifies its page through the body data-page attribute. The main module loads five JSON sources concurrently, builds common navigation and search, and calls a page renderer. GitHub Pages serves static files. All rendering, filtering, validation and animations run on the client.
+Six independent HTML documents share CSS and JavaScript modules. Each document identifies its page through the body data-page attribute. The main module loads five JSON sources concurrently, builds common navigation, and calls a page renderer. GitHub Pages serves static files. All rendering, filtering, validation and animations run on the client.
 
 ## Implementation map
 
 | Concept | Files | Viva demonstration |
 | --- | --- | --- |
-| HTML5 | index.html, biodata.html, skills.html, projects-achievements.html, resume.html, contact.html | Separate documents, semantic header and footer, navigation, headings, progress, native forms and dialogs |
+| HTML5 | index.html, biodata.html, skills.html, projects-activities.html, resume.html, contact.html | Separate documents, semantic header and footer, navigation, headings, progress, native forms and dialogs |
 | CSS3 | css/themes.css, css/style.css, css/layouts.css, css/sections.css, css/print.css | Custom properties, Grid, Flexbox, responsive type, sticky navigation, reduced motion and print page breaks |
 | JavaScript and JSON | js/main.js, js/data-loader.js, data/*.json | Fetch and Promise.all, error retry, arrays, objects, text escaping and optional fields |
 | Home | js/main.js | Rotate professional roles, link to education and featured categories, copy a profile summary |
@@ -29,7 +29,7 @@ Six independent HTML documents share CSS and JavaScript modules. Each document i
 | Contact | js/contact.js, js/links.js | Validate five fields, count characters, copy the enquiry or open a mail client when an email is configured |
 | jQuery | js/animations.js, js/biodata.js, js/data-loader.js | Event delegation, slideToggle, fadeIn, fadeOut, animated scrolling and result transitions |
 | Storage | js/theme.js, js/projects.js, js/draft.js | Use JSON.stringify and JSON.parse with LocalStorage for theme, recent projects and drafts |
-| Navigation | js/navigation.js, js/search.js, js/redirect.js | Ctrl+K search, query parameters, section anchors and compatibility redirects |
+| Navigation | js/navigation.js, js/redirect.js | Query parameters, section anchors and compatibility redirects |
 
 ## Academic summary
 

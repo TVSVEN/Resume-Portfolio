@@ -23,7 +23,7 @@ export function catalogue(items, home = false, selected = new Set()) {
       (
         x,
       ) => `<article class="work"><figure><img loading="lazy" src="${url(x.screenshots[0]) || url(x.image)}" alt="${e(x.name)} ${x.screenshots.length ? "screenshot" : "illustrated placeholder"}"><figcaption>${x.screenshots.length ? "Screenshot" : "Cover illustration"}</figcaption></figure><div><small>${e(x.domain)} ${x.featured ? " · ★ Featured" : ""}</small><h3>${e(x.name)}</h3><p>${e(x.solution)}</p>${x.stack.length ? `<div class="badges">${x.stack.map((t) => "<span>" + e(t) + "</span>").join("")}</div>` : ""}
-${home ? `<a class="text" href="projects-achievements.html?tab=Projects&amp;q=${encodeURIComponent(x.name)}">View project ↗</a>` : `<details><summary>Approach</summary><p>${e(x.problem)}</p>${list(x.features)}</details><div class="row"><button class="text" data-view="${e(x.name)}">Project details ↗</button><label><input type="checkbox" value="${e(x.name)}" ${selected.has(x.name) ? "checked" : ""}> Compare</label></div>`}</div></article>`,
+${home ? `<a class="text" href="projects-activities.html?tab=Projects&amp;q=${encodeURIComponent(x.name)}">View project ↗</a>` : `<details><summary>Approach</summary><p>${e(x.problem)}</p>${list(x.features)}</details><div class="row"><button class="text" data-view="${e(x.name)}">Project details ↗</button><label><input type="checkbox" value="${e(x.name)}" ${selected.has(x.name) ? "checked" : ""}> Compare</label></div>`}</div></article>`,
     )
     .join("");
 }

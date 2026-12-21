@@ -1,10 +1,9 @@
 import { cgpaLabel } from "./education.js?v=13";
 import { load, e, url, facts, copy } from "./data-loader.js?v=8";
-import { navigation } from "./navigation.js?v=15";
-import { search } from "./search.js?v=15";
+import { navigation } from "./navigation.js?v=16";
 import { animate } from "./animations.js?v=8";
 
-import { catalogue } from "./projects.js?v=15";
+import { catalogue } from "./projects.js?v=16";
 
 function home({ profile: p, projects, achievements, education }) {
   const selected = projects.filter((x) => x.featured);
@@ -17,17 +16,17 @@ function home({ profile: p, projects, achievements, education }) {
 <div class="role">${e(p.roles[0])}</div>
 ${cgpaLabel(education)}
 <p>${e(p.homeIntro || p.introduction)}</p>
-<div class="row"><a class="btn primary" href="resume.html">View Resume →</a><a class="btn" href="biodata.html?v=13">About Me</a><a class="btn" href="projects-achievements.html?tab=Projects">Explore Projects <b>↗</b></a><a class="text" href="contact.html">Contact Me →</a></div></div>
+<div class="row"><a class="btn primary" href="resume.html">View Resume →</a><a class="btn" href="biodata.html?v=13">About Me</a><a class="btn" href="projects-activities.html?tab=Projects">Explore Projects <b>↗</b></a><a class="text" href="contact.html">Contact Me →</a></div></div>
 <figure class="art"><div class="frame"><img src="${url(p.portrait) || "assets/images/landscape.svg"}" alt="${p.portrait ? e(p.name) : "Illustrated evergreen mountains and lake beneath a golden sun"}"></div><i aria-hidden="true">✦</i><figcaption>${e(p.year)} &nbsp; / &nbsp; ${e(p.semester)}</figcaption></figure></section>
 <div class="highlights band"><a href="biodata.html?v=13#education"><small>Education ↗</small>${e(p.course)}</a>${achievements
     .filter((x) => x.featured || x.category === "Certifications")
     .slice(0, 2)
     .map(
       (x) =>
-        `<a href="projects-achievements.html?tab=${encodeURIComponent(x.category)}"><small>${x.category === "Certifications" ? "Coursework" : e(x.category)} ↗</small>${e(x.name)}</a>`,
+        `<a href="projects-activities.html?tab=${encodeURIComponent(x.category)}"><small>${x.category === "Certifications" ? "Coursework" : e(x.category)} ↗</small>${e(x.name)}</a>`,
     )
     .join("")}</div>
-<section class="band"><div class="row between"><h2>Selected projects</h2><a class="text" href="projects-achievements.html?tab=Projects">All projects ↗</a></div>${catalogue(selected, true)}</section>
+<section class="band"><div class="row between"><h2>Selected projects</h2><a class="text" href="projects-activities.html?tab=Projects">All projects ↗</a></div>${catalogue(selected, true)}</section>
 <aside class="band"><h2>Profile at a glance</h2>${facts({ Studies: [p.course, p.semester].filter(Boolean).join(" · "), Interests: p.interests.slice(0, 3), Internships: p.availability })}<button class="btn" id="summary">Copy profile summary</button></aside>`);
   $("#summary").on("click", () =>
     copy(
@@ -86,11 +85,10 @@ async function start() {
   data.achievements = data.achievements.filter((x) => x.name && (page === "resume" || x.category !== "Awards"));
   document.title = document.title.split(" | ")[0] + " | " + p.name;
   navigation(data.profile, page);
-  search(data);
   const titles = {
     biodata: "Bio-Data",
     skills: "Technical skills",
-    "projects-achievements": "Projects & Activities",
+    "projects-activities": "Projects & Activities",
     resume: "Professional resume",
     contact: "Contact",
   };
@@ -103,8 +101,8 @@ async function start() {
     await (
       await import(
         "./" +
-          (page === "projects-achievements" ? "projects" : page) +
-          ".js?v=15"
+          (page === "projects-activities" ? "projects" : page) +
+          ".js?v=16"
       )
     ).default(data);
   animate();

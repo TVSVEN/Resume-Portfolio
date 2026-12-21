@@ -9,11 +9,11 @@
 | [Home](index.html) | Portrait, career objective, education and selected work |
 | [Bio-Data](biodata.html) | Personal profile, goals, academic timeline, grades, professional links and browser drafts |
 | [Skills](skills.html) | Search and category filtering |
-| [Projects & Activities](projects-achievements.html) | Project comparison, event timeline and five category tabs |
+| [Projects & Activities](projects-activities.html) | Project comparison, event timeline and five category tabs |
 | [Resume](resume.html) | Digital résumé, print view and public PDF |
 | [Contact](contact.html) | Enquiry composer with validation and copy or mailto actions |
 
-The old About, Education, Projects and Achievements documents redirect to the new destinations. Keep these files for bookmarks. Use Ctrl+K for site search and Escape to dismiss dialogs.
+The old About, Education, Projects and Achievements documents redirect to the new destinations. Keep these files for bookmarks. Use Escape to dismiss dialogs.
 
 ## Edit Bio-Data
 
@@ -40,6 +40,6 @@ Use UTF-8 and valid JSON. Place approved photographs and screenshots under asset
 
 ## Code and hosting
 
-The js directory holds shared loading, navigation, search, animations, theme and page-specific modules. css contains themes, style, layouts, sections and print rules. Fonts, jQuery and PDF.js are local. No build or application server is needed. For optional local testing, use HTTP rather than opening files directly.
+The js directory holds shared loading, navigation, animations, theme and page-specific modules. css contains themes, style, layouts, sections and print rules. Fonts, jQuery and PDF.js are local. No build or application server is needed. For optional local testing, use HTTP rather than opening files directly.
 
 GitHub Pages serves main from the repository root with .nojekyll. Pull the latest main before editing locally. Stage only reviewed files, commit and push. Check the Pages workflow, the public URL and any updated downloads. When changing module dependencies, update version query strings together to avoid stale cached scripts. If relocating the site, update sitemap.xml, robots.txt and the base in 404.html.
